@@ -977,3 +977,12 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 /* persona mockups stay put: no pointer tilt or parallax */
 .pg2 .pvset{transform:none}
 .pg2 .pvc{translate:none!important}
+
+/* Clients: header + client wall on one continuous glass backdrop (no seam) */
+.glblock{position:relative;isolation:isolate;background:#05080d;overflow:hidden}
+.glblock>.grad-ph.glass{position:absolute;inset:0;height:auto;width:auto;clip-path:none;z-index:0}
+.glblock>.glshade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,13,0) 0,rgba(5,8,13,0) 38%,rgba(5,8,13,.5) 62%,rgba(5,8,13,.72) 100%)}
+.glblock>section{position:relative;z-index:1;background:transparent!important}
+.glblock .phero-shared{padding-bottom:40px}
+.glblock .csec-shared{padding-top:60px}
+@media(max-width:760px){.glblock .phero-shared{padding-bottom:20px}.glblock .csec-shared{padding-top:40px}}
