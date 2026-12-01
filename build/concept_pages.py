@@ -124,12 +124,16 @@ def page_project(i, p):
     video = B.project_video(p)
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     live = f'<a class="btn" href="{p["url"]}" target="_blank" rel="noopener">Visit live site {ARROW}</a>' if p.get("url") else ""
+    if p.get("video_link"):
+        live += f'<a class="btn" href="{p["video_link"]}" target="_blank" rel="noopener">Watch the campaign video ↗</a>'
     facts = "".join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a, b in (("Client", p["client"]), ("Role", p["role"]), ("Tools", p["tools"]), ("Category", p["category"])))
     right = f'<div class="mk2 facts"><dl>{facts}</dl>{live}</div>'
     shots = imgs[1:]
     media = ""
     if video:
         media += f'<figure class="frame" data-rv><div class="fbar"><i></i><i></i><i></i><span>{e(urlparse(p.get("url", "")).netloc.replace("www.", "") or "norvelstudio.com")}</span></div><div class="fimg"><video src="{video}" poster="{imgs[0]}" autoplay muted loop playsinline preload="metadata" aria-label="{e(p["name"])} walkthrough"></video></div></figure>'
+    if p.get("video_embed"):
+        media += f'<figure class="frame vembed" data-rv><div class="fbar"><i></i><i></i><i></i><span>Campaign video · LinkedIn</span></div><div class="vwrap"><iframe src="{p["video_embed"]}" title="{e(p["name"])} campaign video" allowfullscreen loading="lazy"></iframe></div></figure>'
     first = "".join(frame(s, f'{p["name"]} — screen {k + 2}', p.get("url", "")) for k, s in enumerate(shots[:1]))
     rest = "".join(frame(s, f'{p["name"]} — screen {k + 3}', p.get("url", "")) for k, s in enumerate(shots[1:]))
     stp = "".join(f'<div class="scard" data-rv><span class="sn">{k + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for k, (a, b) in enumerate(p["steps"]))
