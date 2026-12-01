@@ -269,7 +269,7 @@ def home():
     </div>
   </div>
   <div class="wrap logos logos-mq" aria-label="Selected clients"><span>Trusted by teams at</span>
-    <div class="mq"><div class="mqt"><b>HP</b><b>a16z</b><b>Lightspeed</b><b>GTM10 Awards</b><b>Epic Cleantec</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div><div class="mqt" aria-hidden="true"><b>HP</b><b>a16z</b><b>Lightspeed</b><b>GTM10 Awards</b><b>Epic Cleantec</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div></div></div>
+    <div class="mq"><div class="mqt"><b>HP</b><b>a16z</b><b>Lightspeed</b><b>GTM10 Awards</b><b>Epic Cleantec</b><b>Faction</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div><div class="mqt" aria-hidden="true"><b>HP</b><b>a16z</b><b>Lightspeed</b><b>GTM10 Awards</b><b>Epic Cleantec</b><b>Faction</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div></div></div>
 </section>
 
 <section class="sec pbsec" id="problem"><div class="wrap">

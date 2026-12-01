@@ -231,7 +231,7 @@ def page_about():
 
 def page_testimonials():
     T = TESTIMONIALS_PAGE
-    right = f"""<div class="mk2 statcard cstat"><div><b>{len(PROJECTS)}</b><span>flagship projects</span></div><div><b>4</b><span>venture &amp; AI companies</span></div><div><b>1</b><span>Times Square billboard campaign</span></div></div>"""
+    right = f"""<div class="mk2 statcard cstat"><div><b>{len(PROJECTS)}</b><span>flagship projects</span></div><div><b>5</b><span>venture &amp; AI companies</span></div><div><b>1</b><span>Times Square billboard campaign</span></div></div>"""
     wall = "".join(f"""<a class="clogo" href="/projects/{p['slug']}/" data-rv>
   <span class="cname">{e(p['client'].split(' (')[0])}</span><span class="ccat">{e(p['category'])}</span>
   <span class="chov"><em>{e(p['summary'])}</em><b>View case study {ARROW}</b></span></a>""" for p in PROJECTS)
