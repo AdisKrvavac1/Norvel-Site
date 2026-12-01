@@ -313,7 +313,7 @@ def home():
 </div></section>
 
 <section class="sec stats-sec"><div class="wrap"><div class="stats">
-  <div data-rv><b data-count="8">8</b><span>flagship case studies</span></div>
+  <div data-rv><b data-count="{len(PROJECTS)}">{len(PROJECTS)}</b><span>flagship case studies</span></div>
   <div data-rv><b data-count="2" data-suffix=" wks">2 wks</b><span>to first live release</span></div>
   <div data-rv><b data-count="10" data-suffix="×">10×</b><span>directions explored</span></div>
   <div data-rv><b data-count="1">1</b><span>senior team, end to end</span></div>

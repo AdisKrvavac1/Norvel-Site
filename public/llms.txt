@@ -19,6 +19,7 @@ Ways to work together: fixed-scope projects, monthly retainers, or a fractional 
 - [Lightspeed — Website design](https://norvelstudio.com/projects/lightspeed/): Website design for a multi-stage venture firm built around one idea: possibility grows the deeper you go.
 - [a16z — Design collaboration](https://norvelstudio.com/projects/a16z/): Design collaboration with Andreessen Horowitz on a cinematic, video-led web experience.
 - [GTM10 Awards — Billboards for the Nasdaq Tower, Times Square](https://norvelstudio.com/projects/gtm10-awards/): Billboard designs for the GTM10 Awards winners, shown on the Nasdaq Tower in Times Square.
+- [Epic Cleantec — Website design & 3D water-flow animation](https://norvelstudio.com/projects/epic-cleantec/): A website for the onsite water-reuse company, led by an animated 3D flow of water through the building loop.
 - [Lagunitas — Website design](https://norvelstudio.com/projects/lagunitas/): A loud, irreverent website for the Petaluma brewery — beers, taproom and merch with plenty of attitude.
 - [Hello Cake — E-commerce design](https://norvelstudio.com/projects/hello-cake/): A bright, stigma-free online store for a fast-growing sexual wellness brand.
 
