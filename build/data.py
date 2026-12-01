@@ -24,7 +24,7 @@ PROBLEM = {
     "title_b": "done.",
     "lead": "Traditional agencies are slow, expensive and buried in process. That model doesn’t survive in a world where AI exists.",
     "rows": [
-        ("Months of meetings before a single pixel", "3", "Service pillars, one team"),
+        ("Months of meetings before a single pixel", "4", "Service pillars, one team"),
         ("Layers of account managers between you and the work", "5+", "Years of senior experience"),
         ("Strategy, design and build split across vendors", "1", "Point of contact, end to end"),
     ],
@@ -59,8 +59,24 @@ SERVICES = {
         ("Webflow Development",
          "Production-grade Webflow builds: fast, accessible, CMS-driven and easy for your team to run after launch.",
          ["Webflow & custom code", "CMS architecture", "GSAP & scroll interactions", "SEO, performance & analytics"]),
+        ("SaaS Products",
+         "Custom SaaS products and web platforms — scoped as an MVP, designed with care and shipped to production. We also build and run our own products.",
+         ["Product strategy & MVP scope", "Product & dashboard UI design", "Full-stack web apps, portals & custom CMS", "Hosting, maintenance & iteration"]),
     ],
 }
+
+# Client work that is still in development: shown as a teaser card only (no case study, no screenshots).
+IN_DEVELOPMENT = [
+    {
+        "slug": "mtto-platform",
+        "name": "MTTO Digital Platform",
+        "client": "MTTO",
+        "summary": "Public-sector digital platform",
+        "category": "SaaS Products",
+        "card": "A new digital platform for MTTO — public information, documents and services in one place. Currently in development; the full story follows at launch.",
+        "status": "In development",
+    },
+]
 
 PERSONAS = {
     "eyebrow": "Pick the one that’s you",
@@ -90,7 +106,7 @@ FAQS = {
         ("Do you only build in Webflow?",
          "Webflow is our default because it gives your team full control after launch. For special cases we also deliver custom-coded static sites."),
         ("Can you handle both branding and the website?",
-         "Yes — that’s the point. Brand, web design and development are three equal pillars, handled by one team so nothing gets lost in hand-offs."),
+         "Yes — that’s the point. Brand, web design, Webflow development and SaaS products are four equal pillars, handled by one team so nothing gets lost in hand-offs."),
         ("Where are you based?",
          "We’re a remote-first studio working with clients in the US and Europe, across time zones."),
     ],
@@ -287,8 +303,8 @@ ABOUT_PAGE = {
 
 SERVICES_PAGE = {
     "eyebrow": "Services",
-    "title": "Three pillars, one team",
-    "lead": "Brand, web design and Webflow development are equal parts of what we do. Take one, or let us handle all three end to end.",
+    "title": "Four pillars, one team",
+    "lead": "Brand, web design, Webflow development and SaaS products are equal parts of what we do. Take one, or let us handle everything end to end.",
     "engage_title": "Ways to work with us",
     "engagements": [
         ("Project", "A defined scope with a clear timeline — a new identity, a website or a launch.", ["Fixed scope & timeline", "Weekly check-ins", "Full handover at launch"]),
@@ -326,6 +342,37 @@ CONTACT_PAGE = {
 
 # ---------------------------------------------------------------- service landing pages
 SERVICE_PAGES = [
+    {
+        "slug": "saas-products",
+        "pillar": "SaaS Products",
+        "title": "SaaS products and web platforms, from MVP to production",
+        "seo_title": "SaaS Product Design & Development — MVPs, Web Apps & Platforms | Norvel",
+        "description": "Norvel designs and builds SaaS products and custom web platforms: MVP scoping, product UI, full-stack web apps, portals and custom CMS — hosted and maintained.",
+        "lead": "We turn product ideas into working software — a focused MVP first, then a platform your users and your team can rely on.",
+        "intro": "Most product projects fail on scope, not on code. We start by cutting an idea down to the smallest version that proves its value, design it properly, and ship it to production in weeks. The same senior team that designs the interface builds the app behind it — and we run our own SaaS products, so we know what it takes to keep one alive after launch.",
+        "cover": "mtto-platform",
+        "deliverables": [
+            ("MVP scope", "A clear first release: the users, the jobs to be done and the features that matter — nothing more."),
+            ("Product design", "Flows, dashboards and a component system designed for real data and real users."),
+            ("Full-stack build", "Web apps, portals and APIs with authentication, roles and the integrations you need."),
+            ("Custom CMS & content", "Editorial tools, document centres and registers built around how your team works."),
+            ("Hosting & DevOps", "Production hosting, backups, monitoring and a release process you can trust."),
+            ("Iteration & support", "Ongoing improvements based on usage, feedback and new requirements."),
+        ],
+        "process": [
+            ("Scope", "Workshops to define users, goals and the smallest valuable first release."),
+            ("Design", "Clickable prototypes reviewed with real users and stakeholders."),
+            ("Build & ship", "Weekly releases to a staging environment, then a calm launch to production."),
+            ("Grow", "Measure, learn and extend the product release by release."),
+        ],
+        "work": ["mtto-platform"],
+        "faqs": [
+            ("Can you build an MVP for our idea?", "Yes. We scope the smallest version that proves the idea, design it and ship it to production — usually in weeks, not months."),
+            ("Do you build platforms for the public sector?", "Yes. We are currently building a digital platform for a public institution, with a custom CMS, document management and public services."),
+            ("Who hosts and maintains the product?", "We can host, monitor and maintain it for you, or hand it over to your team with documentation."),
+            ("Do you build your own products?", "Yes — we build and run our own SaaS products, which keeps our product thinking practical."),
+        ],
+    },
     {
         "slug": "webflow-development",
         "pillar": "Webflow Development",

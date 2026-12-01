@@ -690,3 +690,11 @@ body:has(.hero-glass) .nav:not(.solid):not(.open) .burger span,
 body:has(.hero-glass) .nav:not(.solid):not(.open) .burger:before,
 body:has(.hero-glass) .nav:not(.solid):not(.open) .burger:after{background:#fff}
 @media(max-width:760px){body:has(.hero-glass) .nav:not(.solid):not(.open){background:rgba(5,8,13,.45);box-shadow:0 1px 0 rgba(255,255,255,.06)}body:has(.hero-glass) .nav:not(.solid):not(.open):before{background:#05080d}.grad.glass{height:700px;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}}
+/* client work in development: teaser card (no case study) */
+.pjdev{cursor:default}
+.pjdev .pjimg{position:relative}
+.devbadge{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(11,14,19,.72);color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.devbadge i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,240,60,.25);animation:devp 1.8s ease-in-out infinite}
+@keyframes devp{50%{box-shadow:0 0 0 7px rgba(200,240,60,0)}}
+.pjdev .more.muted{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.devbadge i{animation:none}}
