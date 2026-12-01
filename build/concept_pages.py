@@ -257,11 +257,15 @@ def page_testimonials():
     <div class="ffoot"><button class="btn" type="submit">Send review {ARROW}</button><span class="fstat" aria-live="polite"></span></div>
   </form>
 </div></section>"""
-    body = phero(T["eyebrow"], T["title"], T["lead"], right, pal="testimonials") + f"""
-<section class="sec csec"><div class="pbg pbg-work" aria-hidden="true"></div><div class="wrap">
+    # header + client wall share ONE glass backdrop, so there is no seam between two reed patterns
+    hero = phero(T["eyebrow"], T["title"], T["lead"], right, pal="testimonials", cls="phero-shared")
+    hero = hero.replace(glass_bg("testimonials"), "", 1)
+    body = f"""<div class="glblock">{glass_bg("testimonials")}<div class="glshade" aria-hidden="true"></div>
+{hero}
+<section class="sec csec csec-shared"><div class="wrap">
   <div class="head2"><div><div class="eyebrow lime">Selected clients</div><h2>Designed for teams that set the bar.</h2></div><a class="btn ghost dark" href="/projects/">All case studies {ARROW}</a></div>
   <div class="cwall">{wall}</div>
-</div></section>
+</div></section></div>
 <section class="sec"><div class="wrap">
   <div class="eyebrow">What we shipped</div><h2>Results, not adjectives.</h2>
   <div class="cresgrid">{results}</div>
