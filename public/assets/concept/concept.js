@@ -215,18 +215,11 @@ void main(){
     }
   }
 
-  /* CTA: the fluted lens follows the pointer, chips drift in parallax, magnetic primary button */
+  /* CTA: glass chips drift in parallax with the pointer (background and button stay fixed) */
   $$(".cta-glass").forEach(sec => {
-    const g = $(".ctag", sec), mag = $(".mag", sec);
     if (!matchMedia("(hover:hover)").matches) return;
-    sec.addEventListener("pointermove", ev => {
-      const r = sec.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-      if (g && g.glass) g.glass.ptr(x, y);
-      sec.style.setProperty("--mx", (x * 2 - 1).toFixed(3)); sec.style.setProperty("--my", (y * 2 - 1).toFixed(3));
-      if (mag) { const b = mag.getBoundingClientRect(), dx = ev.clientX - (b.left + b.width / 2), dy = ev.clientY - (b.top + b.height / 2), d = Math.hypot(dx, dy);
-        mag.style.translate = d < 160 ? `${(dx * .28).toFixed(1)}px ${(dy * .34).toFixed(1)}px` : "0 0"; }
-    });
-    sec.addEventListener("pointerleave", () => { if (g && g.glass) g.glass.ptr(null, null); sec.style.setProperty("--mx", 0); sec.style.setProperty("--my", 0); if (mag) mag.style.translate = "0 0"; });
+    sec.addEventListener("pointermove", ev => { const r = sec.getBoundingClientRect(); sec.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3)); sec.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
+    sec.addEventListener("pointerleave", () => { sec.style.setProperty("--mx", 0); sec.style.setProperty("--my", 0); });
   });
 
   /* reveal + counters */
