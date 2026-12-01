@@ -321,8 +321,8 @@ def page_home():
         <button class="svc-btn" aria-expanded="{'true' if i == 0 else 'false'}">
           <span class="svc-num">0{i + 1}</span><span class="svc-title">{e(t)}</span><span class="svc-plus">{PLUS}</span>
         </button>
-        <div class="svc-panel"><div><div class="svc-panel-inner"><p>{e(d)}<br><a class="link-arrow u-line" style="margin-top:1rem;color:var(--ink)" href="/services/{['brand-identity', 'web-design', 'webflow-development'][i]}/">Learn more {ARROW}</a></p><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul></div></div></div>
-      </div>""" for i, (t, d, items) in enumerate(SERVICES["items"]))
+        <div class="svc-panel"><div><div class="svc-panel-inner"><p>{e(d)}<br><a class="link-arrow u-line" style="margin-top:1rem;color:var(--ink)" href="/services/{['brand-identity', 'web-design', 'webflow-development', 'saas-products'][i]}/">Learn more {ARROW}</a></p><ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul></div></div></div>
+      </div>""" for i, (t, d, items) in enumerate(SERVICES["items"][:3]))
 
     slides = "".join(f"""
           <article class="slide">
@@ -768,16 +768,16 @@ def page_about():
 def page_services():
     S = SERVICES_PAGE
     pillars = "".join(f"""
-      <article class="pillar" id="{['brand', 'web-design', 'webflow'][i]}">
+      <article class="pillar" id="{['brand', 'web-design', 'webflow', 'saas'][i]}">
         <div class="pillar-head" data-fade><span class="svc-num" style="padding:0">0{i + 1}</span><h2 class="h2">{e(t)}</h2></div>
         <div class="pillar-media" data-fade><img src="{art(['identity', 'ui', 'mobile'][i], 1200, 900, 'service-' + str(i))}" alt="" loading="lazy" width="1200" height="900"></div>
         <div class="pillar-copy" data-fade>
           <p>{e(d)}</p>
           <span class="eyebrow" style="margin-top:2rem">Deliverables</span>
           <ul class="ticks">{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>
-          <a class="btn" href="/services/{['brand-identity', 'web-design', 'webflow-development'][i]}/" style="margin-top:2rem">Explore {e(t)}<span class="btn-ico">{ARROW_UR}</span></a>
+          <a class="btn" href="/services/{['brand-identity', 'web-design', 'webflow-development', 'saas-products'][i]}/" style="margin-top:2rem">Explore {e(t)}<span class="btn-ico">{ARROW_UR}</span></a>
         </div>
-      </article>""" for i, (t, d, items) in enumerate(SERVICES["items"]))
+      </article>""" for i, (t, d, items) in enumerate(SERVICES["items"][:3]))
     engage = "".join(f"""
         <div class="engage" data-fade>
           <span class="persona-top"><span>0{i + 1}</span><span>Engagement</span></span>
@@ -911,7 +911,7 @@ def related_cards(slugs):
 
 
 def page_service(sp):
-    cover_p = next(q for q in PROJECTS if q["slug"] == sp["cover"])
+    cover_p = next(q for q in PROJECTS + IN_DEVELOPMENT if q["slug"] == sp["cover"])
     cover = project_images(cover_p)[0]
     deliver = "".join(f'<div class="dl-item" data-fade><span class="svc-num" style="padding:0">0{i + 1}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
                       for i, (t, d) in enumerate(sp["deliverables"]))

@@ -3,13 +3,14 @@ import re
 from html import escape as e
 from urllib.parse import urlparse
 
-from data import (SITE, PROJECTS, PROJECTS_PAGE, SERVICES, SERVICES_PAGE, SERVICE_PAGES, ABOUT_PAGE, MODEL,
+from data import (SITE, PROJECTS, IN_DEVELOPMENT, PROJECTS_PAGE, SERVICES, SERVICES_PAGE, SERVICE_PAGES, ABOUT_PAGE, MODEL,
                   TESTIMONIALS, TESTIMONIALS_PAGE, CONTACT_PAGE, FAQS, POSTS, AUTHOR)
 from concept import ARROW, model_cards
 import build as B
 
-BYSLUG = {p["slug"]: p for p in PROJECTS}
-PILLAR_SLUG = {"Brand & Identity": "brand-identity", "Web Design": "web-design", "Webflow Development": "webflow-development"}
+BYSLUG = {p["slug"]: p for p in PROJECTS + IN_DEVELOPMENT}
+DEV = {p["slug"] for p in IN_DEVELOPMENT}
+PILLAR_SLUG = {"Brand & Identity": "brand-identity", "Web Design": "web-design", "Webflow Development": "webflow-development", "SaaS Products": "saas-products"}
 CHECK = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#c8f03c"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0b0e13" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
@@ -65,11 +66,24 @@ def project_card(p, big=False):
 </a>"""
 
 
+def dev_card(p):
+    """Teaser for client work still in development: no link, no case study, abstract cover."""
+    cover = B.project_images(p)[0]
+    return f"""<article class="pjcard pjdev" data-cat="{e(p['category'].lower())}" data-rv>
+  <div class="pjimg">{img(cover, p['name'] + ' — ' + p['status'], sizes='(max-width: 760px) 100vw, 600px')}<span class="devbadge"><i></i>{e(p['status'])}</span></div>
+  <div class="pjmeta"><span class="tag">{e(p['category'])}</span><h3>{e(p['name'])}</h3><p>{e(p['card'])}</p><span class="more muted">Case study at launch</span></div>
+</article>"""
+
+
+def any_card(slug):
+    return dev_card(BYSLUG[slug]) if slug in DEV else project_card(BYSLUG[slug])
+
+
 # ------------------------------------------------------------------ pages
 def page_projects():
-    cats = ["All", "Web Design", "Webflow", "E-commerce", "Collaboration", "Out-of-home"]
+    cats = ["All", "Web Design", "Webflow", "E-commerce", "Collaboration", "Out-of-home", "SaaS Products"]
     chips = "".join(f'<button class="fchip{" on" if i == 0 else ""}" data-f="{"" if c == "All" else c.lower()}">{e(c)}</button>' for i, c in enumerate(cats))
-    cards = "".join(project_card(p) for p in PROJECTS)
+    cards = "".join(project_card(p) for p in PROJECTS) + "".join(dev_card(p) for p in IN_DEVELOPMENT)
     right = f'<div class="mk2 statcard"><b>{len(PROJECTS)}</b><span>case studies across venture, AI, enterprise and consumer brands</span><div class="logos2">' + "".join(f'<i>{e(p["client"])}</i>' for p in PROJECTS[:6]) + "</div></div>"
     body = phero("Work", PROJECTS_PAGE["title"], PROJECTS_PAGE["lead"], right) + f"""
 <section class="sec pt0"><div class="wrap">
@@ -144,7 +158,7 @@ def page_service(sp):
     right = frame(B.project_images(cover)[0], f'{sp["pillar"]} — {cover["name"]}', cover.get("url", ""), lazy=False)
     ctas = f'<div class="ctas"><a class="btn" href="/contact/">Start a project {ARROW}</a><a class="btn ghost" href="/projects/">See our work ›</a></div>'
     dl = "".join(f'<div class="dcard" data-rv><span class="dico">{k + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for k, (a, b) in enumerate(sp["deliverables"]))
-    work = "".join(project_card(BYSLUG[s]) for s in sp["work"])
+    work = "".join(any_card(s) for s in sp["work"])
     body = phero(sp["pillar"], sp["title"], sp["lead"], right, crumbs=[("Services", "/services/"), (sp["pillar"], "")], extra=ctas, cls="phero--svc") + f"""
 <section class="sec"><div class="wrap split">
   <div><div class="eyebrow">Why it matters</div><h2>{e(sp['pillar'])}, done properly.</h2></div>
@@ -166,7 +180,7 @@ def page_service(sp):
 def page_about():
     A = ABOUT_PAGE
     right = """<div class="mk2 aboutcard">
-  <div class="arow"><b>3</b><span>service pillars, one team</span></div>
+  <div class="arow"><b>4</b><span>service pillars, one team</span></div>
   <div class="arow"><b>8</b><span>flagship case studies</span></div>
   <div class="arow"><b>10×</b><span>directions explored per project</span></div>
   <div class="arow"><b>1</b><span>senior point of contact</span></div>
