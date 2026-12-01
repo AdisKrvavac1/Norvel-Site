@@ -209,10 +209,6 @@ void main(){
   tabs.forEach((b, i) => b.addEventListener("click", () => { tabAuto = false; setTab(i); }));
   if (pers) {
     setTab(0); addEventListener("resize", moveInd);
-    if (matchMedia("(hover:hover)").matches) {
-      pers.addEventListener("pointermove", ev => { const r = pers.getBoundingClientRect(); pers.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3)); pers.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
-      pers.addEventListener("pointerleave", () => { pers.style.setProperty("--mx", 0); pers.style.setProperty("--my", 0); });
-    }
   }
 
   /* CTA: glass chips drift in parallax with the pointer (background and button stay fixed) */

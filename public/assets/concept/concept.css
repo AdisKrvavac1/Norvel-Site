@@ -966,3 +966,14 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 .pg2 .pvset{visibility:hidden;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
 .pg2 .pvset.on{visibility:visible;transition:opacity .6s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .pg2 .pvset:not(.on) .pvc{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* founder mockup: real Norvel mark, drawn in piece by piece */
+.pvm-n{display:grid;place-items:center;background:#05080d}
+.pvm-n svg{width:38px;height:auto;fill:#c8f03c;overflow:visible}
+.pvset.on .pvm-n polygon{animation:pvMarkN 3.2s infinite cubic-bezier(.2,.8,.2,1) both}
+.pvset.on .pvm-n polygon:nth-child(2){animation-delay:.15s}.pvset.on .pvm-n polygon:nth-child(3){animation-delay:.3s}
+@keyframes pvMarkN{0%{opacity:0;transform:translateY(40px)}25%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
+.pg2 .pv-mark small{color:rgba(255,255,255,.75)}
+@media(prefers-reduced-motion:reduce){.pvset.on .pvm-n polygon{animation:none}}
+/* persona mockups stay put: no pointer tilt or parallax */
+.pg2 .pvset{transform:none}
+.pg2 .pvc{translate:none!important}

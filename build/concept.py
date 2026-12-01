@@ -303,7 +303,7 @@ def home():
     <div class="pvset on" data-i="0"><div class="pvc pv-lp"><div class="pvbar"><i></i><i></i><i></i><span>campaign / spring-launch</span></div><div class="pvl"><i class="h"></i><i></i><i class="w60"></i><i class="g"></i></div></div>
       <div class="pvc pv-lp pv-lp2"><div class="pvbar"><i></i><i></i><i></i><span>/webinar</span></div><div class="pvl"><i class="h"></i><i></i><i class="g"></i></div></div>
       <div class="pvc pv-chip"><b>✓</b>3 pages live this week</div></div>
-    <div class="pvset" data-i="1"><div class="pvc pv-mark"><div class="pvm"><i></i><i></i><i></i></div><small>Brand mark · v3</small></div>
+    <div class="pvset" data-i="1"><div class="pvc pv-mark"><div class="pvm pvm-n"><svg viewBox="0 0 463.94 500.74"><polygon points="0 162.26 195.42 500.74 0 500.74 0 162.26"/><polygon points="463.94 341.1 267.01 0 463.94 0 463.94 341.1"/><polygon points="463.94 500.74 288.95 500.74 0 .26 174.99 .26 463.94 500.74"/></svg></div><small>Norvel mark</small></div>
       <div class="pvc pv-site"><div class="pvbar"><i></i><i></i><i></i><span>yourstartup.com</span></div><div class="pvl"><i class="h lime"></i><i></i><i class="w60"></i><i class="btnx"></i></div></div>
       <div class="pvc pv-chip"><b>✓</b>Launch day · week 4</div></div>
     <div class="pvset" data-i="2"><div class="pvc pv-ds"><small>Design system</small><div class="sw"><i></i><i></i><i></i><i></i><i></i></div><div class="ty"><b>Aa</b><span>Display · Heading · Body</span></div><div class="bt"><i></i><i></i><i></i></div></div>
