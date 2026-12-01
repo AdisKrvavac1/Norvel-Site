@@ -1010,8 +1010,8 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 
 /* mobile hero: stage ~10% smaller and a bit lower; Lighthouse + AI cards side by side */
 @media(max-width:760px){
- .hero-glass .stage{transform:scale(.65);width:154%;height:560px;margin-top:28px;margin-bottom:-190px}
- .hero-glass .ai{left:0;right:auto;top:410px;width:240px;padding:14px}
- .hero-glass .lh{left:256px;right:auto;top:400px;width:240px;padding:14px}
+ .hero-glass .stage{transform:scale(.65);width:154%;height:560px;margin-top:28px;margin-bottom:-235px}
+ .hero-glass .ai{left:0;right:auto;top:340px;width:240px;padding:14px}
+ .hero-glass .lh{left:256px;right:auto;top:330px;width:240px;padding:14px}
  .hero-glass .lh .rings{gap:8px}
 }
