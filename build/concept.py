@@ -146,7 +146,7 @@ SCENES = {
 <div class="pbig"><b id="pdN">3</b><small>status calls this week</small></div>""",
     "pe": """<div class="sc" data-w="360" data-h="300">
   <span class="olbl" id="olA">6 hand-offs</span>
-  <div class="shards" id="shards"><i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i></div>
+  <div class="shards" id="shards"><i class="sh sh1"></i><i class="sh sh2"></i><i class="sh sh3"></i><i class="sh sh4"></i><i class="sh sh5"></i></div>
   <span class="olbl lime" id="olB">1 team</span>
   <div class="orb" id="orb"></div>
 </div>
