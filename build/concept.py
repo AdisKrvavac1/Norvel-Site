@@ -228,8 +228,8 @@ def shell(title, desc, body, active="", with_cta=True):
 def home():
     tabs, panes = personas()
     body = f"""
-<section class="hero">
-  <div class="grad" aria-hidden="true"><canvas class="gcv" data-pal="a"></canvas></div>
+<section class="hero hero-glass">
+  <div class="grad glass" aria-hidden="true"><canvas class="glcv"></canvas></div>
   <div class="wrap hgrid">
     <div class="hcopy">
       <a class="chip" href="/services/"><b>New</b>AI-native design sprints — live in 2 weeks {ARROW}</a>
