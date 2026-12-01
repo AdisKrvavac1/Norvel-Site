@@ -190,7 +190,7 @@ def problem_rows():
 
 
 NAVL = [("Work", "/projects/", "projects"), ("Services", "/services/", "services"), ("About", "/about/", "about"),
-        ("Testimonials", "/testimonials/", "testimonials"), ("Insights", "/insights/", "insights")]
+        ("Clients", "/testimonials/", "testimonials"), ("Insights", "/insights/", "insights")]
 
 
 def cta():
@@ -232,7 +232,7 @@ def shell(title, desc, body, active="", with_cta=True):
 </main>
 <footer class="foot"><div class="wrap">
   <div class="fcols"><div>{logo()}<p>{e(HERO["intro"])}</p></div>
-    <div><strong class="h6">Studio</strong><a href="/about/">About</a><a href="/projects/">Work</a><a href="/testimonials/">Testimonials</a><a href="/insights/">Insights</a></div>
+    <div><strong class="h6">Studio</strong><a href="/about/">About</a><a href="/projects/">Work</a><a href="/testimonials/">Clients</a><a href="/insights/">Insights</a></div>
     <div><strong class="h6">Services</strong><a href="/services/brand-identity/">Brand &amp; Identity</a><a href="/services/web-design/">Web Design</a><a href="/services/webflow-development/">Webflow Development</a><a href="/services/saas-products/">SaaS Products</a></div>
     <div><strong class="h6">Contact</strong><a href="/contact/">Start a project</a><a href="mailto:{SITE["email"]}">{SITE["email"]}</a>{"".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SITE["socials"])}</div></div>
   <div class="fbot"><span>© 2026 Norvel Studio</span><span>Designed &amp; built by Norvel</span></div>
