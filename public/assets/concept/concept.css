@@ -961,3 +961,8 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 @media(max-width:1280px){.ctachips{display:none}}
 @media(max-width:760px){.cta-glass .ctas{justify-content:center;align-items:center}.cta.cta-glass{padding:150px 0 140px}.cta-glass .ctag{clip-path:polygon(0 8%,100% 0,100% 92%,0 100%)}}
 @media(prefers-reduced-motion:reduce){.ctah .w>span{transition:none;transform:none;opacity:1;filter:none}.ctachips .cc,.ctachips .cc b,.ctah .w:last-child>span{animation:none}}
+/* iOS Safari renders backdrop-filter children even when the parent is opacity:0 —
+   hide inactive persona sets with visibility as well (delayed so the fade-out still plays) */
+.pg2 .pvset{visibility:hidden;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
+.pg2 .pvset.on{visibility:visible;transition:opacity .6s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.pg2 .pvset:not(.on) .pvc{-webkit-backdrop-filter:none;backdrop-filter:none}
