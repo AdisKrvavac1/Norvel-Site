@@ -42,10 +42,15 @@
     if (!gl) { cv.parentNode.classList.add("noglass"); return null; }
     const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
     const FS = `precision highp float;
-uniform vec2 R;uniform float T,S,D,M;
+uniform vec2 R;uniform float T,S,D,M,MODE;uniform vec3 CA,CB;
 const float TAU=6.2831853;
 vec3 h(float r,float g,float b){return vec3(r,g,b)/255.;}
-vec3 pal(float s){s=fract(s);
+vec3 pal2(float s){s=fract(s);vec3 K=vec3(5.,8.,13.)/255.,W=vec3(1.);
+ float P[13];vec3 C[13];
+ P[0]=.0;C[0]=K;P[1]=.12;C[1]=mix(K,CA,.18);P[2]=.22;C[2]=mix(K,CA,.5);P[3]=.3;C[3]=CA;P[4]=.37;C[4]=mix(CA,W,.62);P[5]=.44;C[5]=mix(K,CA,.3);
+ P[6]=.54;C[6]=K;P[7]=.62;C[7]=mix(K,CB,.22);P[8]=.7;C[8]=mix(K,CB,.6);P[9]=.77;C[9]=CB;P[10]=.84;C[10]=mix(CB,W,.66);P[11]=.92;C[11]=mix(K,CB,.3);P[12]=1.;C[12]=K;
+ vec3 c=K;for(int i=0;i<12;i++){if(s>=P[i]&&s<=P[i+1])c=mix(C[i],C[i+1],(s-P[i])/(P[i+1]-P[i]));}return c;}
+vec3 pal(float s){if(MODE>.5)return pal2(s);s=fract(s);
  float P[14];vec3 C[14];
  P[0]=.0;C[0]=h(5.,8.,13.);P[1]=.1;C[1]=h(11.,20.,32.);P[2]=.2;C[2]=h(19.,37.,54.);P[3]=.28;C[3]=h(29.,58.,69.);
  P[4]=.36;C[4]=h(12.,24.,34.);P[5]=.44;C[5]=h(7.,11.,16.);P[6]=.52;C[6]=h(26.,42.,28.);P[7]=.59;C[7]=h(78.,122.,18.);
@@ -64,7 +69,7 @@ void main(){
  float s=.62*wu-.52*wv+.09*sin(2.6*wv+1.7*wu+p)+.05*sin(p)+.62;
  vec2 uv=px/R;
  /* keep the copy readable: darker where the text sits (left on desktop, top on mobile) */
- float rd=M>.5?mix(.32,1.,smoothstep(.55,1.,uv.y)):mix(.2,1.,smoothstep(.18,.72,uv.x));
+ float rd=M>.5?mix(MODE>.5?.26:.32,1.,smoothstep(.55,1.,uv.y)):(MODE>.5?mix(.16,1.,smoothstep(.3,.86,uv.x)):mix(.2,1.,smoothstep(.18,.72,uv.x)));
  vec3 col=pal(s)*sh*rd;
  col+=(hash(px+fract(T*61.)*500.)-.5)*.05;
  gl_FragColor=vec4(col,1.);}`;
@@ -72,7 +77,10 @@ void main(){
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uD = U("D"), uM = U("M");
+    const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uD = U("D"), uM = U("M"), uMODE = U("MODE"), uCA = U("CA"), uCB = U("CB");
+    const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+    const palAttr = cv.parentNode.dataset.pal;
+    if (palAttr) { const [a, b] = palAttr.split(","); gl.uniform1f(uMODE, 1); gl.uniform3fv(uCA, hx(a)); gl.uniform3fv(uCB, hx(b)); } else gl.uniform1f(uMODE, 0);
     let dpr = 1, vis = true;
     const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); };
     size(); addEventListener("resize", size);
@@ -198,26 +206,9 @@ void main(){
   const ROLES = [["AM", "Account manager", "Kickoff"], ["ST", "Strategist", "Brief v2"], ["DS", "Designer", "Hand-off"], ["DV", "Developer", "Hand-off"], ["QA", "QA", "Back to design"]];
   $("#troles").innerHTML = ROLES.map(r => `<div class="trow"><span class="av">${r[0]}</span><div><b>${r[1]}</b><small>Agency team</small></div><em>${r[2]}</em></div>`).join("");
   const trows = $$("#troles .trow"), tnew = $("#tnew"), hba = $("#hba"), hna = $("#hna"), hbn = $("#hbn");
-  const dgrid = $("#dgrid"), DC = ["#c8f03c", "#9fd8ff", "#6ef2c9", "#d4c2ff", "#ffd36e", "#0b0e13"];
-  dgrid.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--c:${DC[i % 6]}"></i>`).join("");
-  const tiles = [...dgrid.children], dcount = $("#dcount");
-  const cbody = $("#cbody");
-  const OLD = [[0, .02, .2, "Kickoff"], [0, .5, .18, "Status call"], [1, .1, .22, "Brief review"], [1, .62, .18, "Sync"], [2, .02, .18, "Status call"], [2, .3, .26, "Stakeholder deck"], [2, .7, .2, "Approval"],
-    [3, .12, .2, "Sync"], [3, .45, .22, "Feedback round"], [4, .05, .18, "Status call"], [4, .38, .2, "Re-brief"], [4, .7, .2, "Approval"]];
-  const NEW = [[2, .3, .22, "Weekly review", "new"], [4, .55, .22, "Shipped ✓", "ship"]];
-  cbody.innerHTML = ["9:00", "11:00", "13:00", "15:00"].map((h, i) => `<span class="tl" style="grid-column:1;grid-row:${i + 1}">${h}</span>`).join("") +
-    OLD.map(o => `<div class="cev old" style="left:calc(30px + (100% - 30px) * ${o[0]} / 5 + 2px);width:calc((100% - 30px) / 5 - 4px);top:${o[1] * 100}%;height:${o[2] * 100}%">${o[3]}</div>`).join("") +
-    NEW.map(o => `<div class="cev ${o[4]}" style="left:calc(30px + (100% - 30px) * ${o[0]} / 5 + 2px);width:calc((100% - 30px) / 5 - 4px);top:${o[1] * 100}%;height:${o[2] * 100}%">${o[3]}</div>`).join("");
-  cbody.style.gridTemplateRows = "repeat(4,1fr)";
-  const cold = $$("#cbody .cev.old"), cnew = $$("#cbody .cev.new, #cbody .cev.ship");
-  const ibA = $("#ibA"), ipA = $("#ipA"), ibarA = $("#ibarA"), idots = $("#idots");
-  idots.innerHTML = "<i></i>".repeat(6); const dots = [...idots.children];
-  function blobD(r, amp, t) {
-    const n = 14, p = [];
-    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, no = Math.sin(7 * 12.9 + i * 1.7) * .6 + Math.sin(7 * 3.1 + i * 3.3) * .4 + Math.sin(t * 2.2 + i) * .25; const rr = r * (1 + amp * no); p.push([rr * Math.cos(a), rr * Math.sin(a)]); }
-    let d = ""; for (let i = 0; i < n; i++) { const c = p[i], nx = p[(i + 1) % n], m = [(c[0] + nx[0]) / 2, (c[1] + nx[1]) / 2]; if (!i) { const pv = p[n - 1]; d += `M${((pv[0] + c[0]) / 2).toFixed(1)} ${((pv[1] + c[1]) / 2).toFixed(1)}`; } d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; }
-    return d + "Z";
-  }
+  const isoT = $$("#iso i"), isob = $("#isob"), pcN = $("#pcN");
+  const mevs = $$("#mstack .mev"), mship = $("#mship"), pdN = $("#pdN");
+  const shards = $("#shards"), peN = $("#peN");
   const seg = (t, a, b) => clamp((t - a) / (b - a));
   function problem(t) {
     // A
@@ -230,20 +221,21 @@ void main(){
     trows.forEach((r, i) => { const vis = !out && k > .2 + i * .3; r.style.opacity = vis ? "" : 0; r.style.transform = vis ? "" : "translateY(8px)"; r.classList.toggle("off", !out && k > 4 + i * .12); });
     tnew.classList.toggle("on", !out && k > 4.8);
     const h = out ? 0 : Math.round(6 * seg(k, .5, 3.5)); hna.textContent = h; hba.style.width = h / 6 * 100 + "%"; hbn.style.width = (out ? 0 : 3 * seg(k, 4.8, 5.3)) + "%";
-    // C
-    k = t % 8; out = k > 7.6;
-    const g = out ? 0 : Math.min(12, Math.floor(seg(k, .3, 2.5) * 12.99)); dcount.textContent = g + " / 12";
-    tiles.forEach((el, i) => { el.className = out ? "" : (k > 3.6 ? (i === 6 ? "gen pick" : "gen dim") : (i < g ? "gen" : "")); });
-    // D
-    k = t % 8; out = k > 7.6;
-    cold.forEach((el, i) => { const a = !out && k > .2 + i * .14 && k < 3.6 + i * .04; el.style.opacity = a ? 1 : 0; el.style.transform = a ? "" : "scale(.94)"; });
-    cnew.forEach((el, i) => { const a = !out && k > 4.3 + i * .7; el.style.opacity = a ? 1 : 0; el.style.transform = a ? "" : "translateY(6px)"; });
-    // E
-    k = t % 8; out = k > 7.6;
-    const hn = out ? 0 : Math.min(6, Math.floor(seg(k, .3, 3.6) * 6.99)), f = 1 - .115 * hn;
-    dots.forEach((d, i) => d.classList.toggle("on", i < hn));
-    ipA.textContent = Math.round(f * 100) + "%"; ibarA.style.width = f * 100 + "%";
-    ibA.setAttribute("d", blobD(17, (1 - f) * .45, t)); ibA.setAttribute("fill", hn ? "#e3e7ec" : "#c8f03c");
+    // C — isometric explorations: tiles light up, one is lifted and picked
+    k = t % 8; out = k > 7.5;
+    const g = out ? 0 : Math.min(12, Math.floor(seg(k, .3, 2.6) * 12.99));
+    isoT.forEach((el, i) => { el.className = out ? "" : (k > 3.4 ? (i === 6 ? "pick" : "dim") : (i < g ? "gen" : "")); });
+    isob.classList.toggle("on", !out && k > 3.9);
+    pcN.textContent = (out ? 0 : Math.round(10 * seg(k, .3, 2.6))) + "×";
+    // D — status calls appear, then dissolve; the release ships
+    k = t % 8; out = k > 7.5;
+    mevs.forEach((el, i) => { el.classList.toggle("in", !out && k > .2 + i * .35); el.classList.toggle("gone", !out && k > 2.4 + i * .45); });
+    mship.classList.toggle("on", !out && k > 4.1);
+    pdN.textContent = out || k < 2.4 ? 3 : Math.max(0, 3 - mevs.filter((_, i) => k > 2.4 + i * .45).length);
+    // E — hand-offs shatter the idea; one team keeps it whole
+    k = t % 8; out = k > 7.5;
+    shards.classList.toggle("split", !out && k > .6 && k < 6.8);
+    peN.textContent = (out ? 0 : Math.round(100 * seg(k, .4, 2.8))) + "%";
   }
   return problem;
   })() : null;

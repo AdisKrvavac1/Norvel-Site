@@ -121,7 +121,6 @@ PCARDS = [
 
 SCENES = {
     "pa": """<div class="sc" data-w="760" data-h="380">
-  <div class="pgr pgr-a"></div>
   <div class="mk gantt"><div class="mkbar"><i></i><i></i><i></i><span>agency-project · timeline</span></div>
     <div class="gw"><span></span>""" + "".join(f"<em>W{i}</em>" for i in range(1, 13)) + """</div>
     <div class="grows" id="grows"></div></div>
@@ -130,27 +129,28 @@ SCENES = {
     <div class="toast" id="toast"><b>✓</b>Live · week 2</div></div></div>
 </div>""",
     "pb": """<div class="sc" data-w="360" data-h="440">
-  <div class="pgr pgr-b"></div>
   <div class="mk team"><strong class="h6">Your project team</strong><div id="troles"></div><div class="trow tnew" id="tnew"><span class="av lime">N</span><div><b>Norvel senior team</b><small>Strategy · design · build</small></div><em class="dl">Direct line</em></div></div>
   <div class="mk hand"><strong class="h6">Hand-offs per project</strong>
     <div class="hb"><span>Agency</span><div class="ht"><i id="hba"></i></div><b id="hna">0</b></div>
     <div class="hb"><span>Norvel</span><div class="ht"><i id="hbn" class="lime"></i></div><b>0</b></div></div>
 </div>""",
-    "pc": """<div class="sc" data-w="360" data-h="250">
-  <div class="pgr pgr-c"></div>
-  <div class="mk dirs"><div class="dhead"><strong class="h6">AI explorations</strong><span id="dcount">0 / 12</span></div><div class="dgrid" id="dgrid"></div></div>
-</div>""",
-    "pd": """<div class="sc" data-w="360" data-h="250">
-  <div class="pgr pgr-d"></div>
-  <div class="mk cal"><div class="chead"><span></span><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em></div><div class="cbody" id="cbody"></div></div>
-</div>""",
-    "pe": """<div class="sc" data-w="360" data-h="250">
-  <div class="pgr pgr-e"></div>
-  <div class="mk intact">
-    <div class="irow"><svg viewBox="-24 -24 48 48" class="iblob"><path id="ibA" fill="#e3e7ec" stroke="#0b0e13" stroke-width="1.4"/></svg><div class="im"><div class="il"><span>Agency · 6 hand-offs</span><b id="ipA">100%</b></div><div class="it"><i id="ibarA"></i></div><div class="idots" id="idots"></div></div></div>
-    <div class="irow"><svg viewBox="-24 -24 48 48" class="iblob"><circle r="17" fill="#c8f03c" stroke="#0b0e13" stroke-width="1.4"/></svg><div class="im"><div class="il"><span>Norvel · 1 team</span><b>100%</b></div><div class="it"><i class="lime" style="width:100%"></i></div><div class="idots"><i class="on"></i></div></div></div>
-  </div>
-</div>""",
+    "pc": """<div class="sc" data-w="360" data-h="300">
+  <div class="iso" id="iso">""" + "".join(f'<i style="--c:{c}"></i>' for c in ["#c9b6ff", "#7fd4ff", "#6ef2c9", "#ffc061", "#7fd4ff", "#c9b6ff", "#c8f03c", "#6ef2c9", "#ffc061", "#c9b6ff", "#7fd4ff", "#6ef2c9"]) + """</div>
+  <span class="isob" id="isob">Direction 07 · picked</span>
+</div>
+<div class="pbig"><b id="pcN">0×</b><small>directions before kickoff</small></div>""",
+    "pd": """<div class="sc" data-w="360" data-h="300">
+  <div class="mstack" id="mstack"><div class="mev"><i></i>Status call · Mon 9:00</div><div class="mev"><i></i>Weekly sync · Wed 11:00</div><div class="mev"><i></i>Status call · Thu 15:00</div>
+    <div class="mship" id="mship"><b>✓</b><div>Homepage v2 is live<small>Shipped to production · Fri</small></div></div></div>
+</div>
+<div class="pbig"><b id="pdN">3</b><small>status calls this week</small></div>""",
+    "pe": """<div class="sc" data-w="360" data-h="300">
+  <span class="olbl" id="olA">6 hand-offs</span>
+  <div class="shards" id="shards"><i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i></div>
+  <span class="olbl lime" id="olB">1 team</span>
+  <div class="orb" id="orb"></div>
+</div>
+<div class="pbig"><b id="peN">0%</b><small>of the idea makes it to launch</small></div>""",
 }
 
 
@@ -158,7 +158,7 @@ def problem_cards():
     out = []
     for i, (k, title, eb, body) in enumerate(PCARDS):
         size = "pc-lg" if i == 0 else ("pc-tall" if i == 1 else "pc-sm")
-        out.append(f'<article class="pcard {size}" data-rv data-eb="{e(eb)}" data-body="{e(body)}">'
+        out.append(f'<article class="pcard pglass {size} pk-{k}" data-rv data-eb="{e(eb)}" data-body="{e(body)}"><div class="pbg" aria-hidden="true"></div>'
                    f'<header><h3>{e(title)}</h3><button class="pplus" aria-label="More about: {e(title)}">{PLUS}</button></header>'
                    f'<div class="pviz2" aria-hidden="true">{SCENES[k]}</div></article>')
     return "".join(out)
@@ -329,7 +329,7 @@ def out(rel, html):
 
 
 def page_404():
-    return f"""<section class="phero nf"><div class="grad grad-ph" aria-hidden="true"><canvas class="gcv"></canvas></div>
+    return f"""<section class="phero phero-glass nf"><div class="grad grad-ph glass" aria-hidden="true" data-pal="#ff5fa2,#ffb347"><canvas class="glcv"></canvas></div>
   <div class="wrap phgrid"><div class="phcopy"><div class="eyebrow">Error 404</div><h1 class="ph1">This page took a different direction.</h1>
   <p class="lead">The page you’re looking for doesn’t exist or has moved. Let’s get you back on track.</p>
   <div class="ctas"><a class="btn" href="/">Back to home {ARROW}</a><a class="btn ghost" href="/projects/">See our work ›</a></div></div></div></section>"""
