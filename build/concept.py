@@ -268,7 +268,8 @@ def home():
       <div class="card ai"><strong class="h6">AI explored 12 directions</strong><p>Senior team picked one</p><div class="thumbs" id="th"></div></div>
     </div>
   </div>
-  <div class="wrap logos" aria-label="Selected clients"><span>Trusted by teams at</span><b>HP</b><b>a16z</b><b>Lightspeed</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div>
+  <div class="wrap logos logos-mq" aria-label="Selected clients"><span>Trusted by teams at</span>
+    <div class="mq"><div class="mqt"><b>HP</b><b>a16z</b><b>Lightspeed</b><b>GTM10 Awards</b><b>Epic Cleantec</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div><div class="mqt" aria-hidden="true"><b>HP</b><b>a16z</b><b>Lightspeed</b><b>GTM10 Awards</b><b>Epic Cleantec</b><b>Lagunitas</b><b>Gyde</b><b>Playground</b><b>Hello Cake</b></div></div></div>
 </section>
 
 <section class="sec pbsec" id="problem"><div class="wrap">
