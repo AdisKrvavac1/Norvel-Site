@@ -61,6 +61,7 @@ def org_node():
         "email": SITE["email"],
         "description": SITE["description"],
         "slogan": "Senior design. Shipped at AI speed.",
+        "sameAs": [u for _, u in SITE["socials"]],
         "areaServed": ["United States", "Europe"],
         "knowsAbout": ["Web design", "Webflow development", "Brand identity", "UX/UI design",
                        "Design systems", "Motion design", "AI-assisted design"],

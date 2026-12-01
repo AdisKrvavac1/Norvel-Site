@@ -6,7 +6,7 @@ SITE = {
     "email": "hello@norvelstudio.com",
     "tagline": "Design & technology studio",
     "description": "Norvel is an AI-native design studio for web design, Webflow development and brand identity — senior design judgment, shipped at AI speed for US and European teams.",
-    "socials": [("LinkedIn", "https://www.linkedin.com/"), ("Instagram", "https://www.instagram.com/"), ("X", "https://x.com/")],
+    "socials": [("LinkedIn", "https://www.linkedin.com/company/norvel-studio"), ("Instagram", "https://www.instagram.com/norvelstudio/")],
 }
 
 HERO = {
