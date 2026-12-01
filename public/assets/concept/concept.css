@@ -1002,3 +1002,8 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 @keyframes mq{to{transform:translateX(-100%)}}
 @media(max-width:760px){.logos-mq{flex-wrap:nowrap;flex-direction:column;align-items:flex-start;gap:14px}.logos-mq>span{width:auto}.mq{width:100%}.mqt{gap:36px;padding-right:36px;animation-duration:26s}}
 @media(prefers-reduced-motion:reduce){.mqt{animation:none}.mq{overflow-x:auto}}
+/* Clients wall: closing "your team next" tile fills the last row */
+.cwall .cnext{grid-column:span var(--span,1);border-style:dashed;border-color:rgba(200,240,60,.45);background:rgba(200,240,60,.06)}
+.cwall .cnext .cname{color:#c8f03c}
+.cwall .cnext:hover{background:rgba(200,240,60,.12)}
+@media(max-width:1000px){.cwall .cnext{grid-column:span 1}}

@@ -209,9 +209,9 @@ def page_service(sp):
 
 def page_about():
     A = ABOUT_PAGE
-    right = """<div class="mk2 aboutcard">
+    right = f"""<div class="mk2 aboutcard">
   <div class="arow"><b>4</b><span>service pillars, one team</span></div>
-  <div class="arow"><b>8</b><span>flagship case studies</span></div>
+  <div class="arow"><b>{len(PROJECTS)}</b><span>flagship case studies</span></div>
   <div class="arow"><b>10×</b><span>directions explored per project</span></div>
   <div class="arow"><b>1</b><span>senior point of contact</span></div>
 </div>"""
@@ -231,7 +231,7 @@ def page_about():
 
 def page_testimonials():
     T = TESTIMONIALS_PAGE
-    right = """<div class="mk2 statcard cstat"><div><b>8</b><span>flagship projects</span></div><div><b>4</b><span>venture &amp; AI companies</span></div><div><b>1</b><span>Times Square billboard campaign</span></div></div>"""
+    right = f"""<div class="mk2 statcard cstat"><div><b>{len(PROJECTS)}</b><span>flagship projects</span></div><div><b>4</b><span>venture &amp; AI companies</span></div><div><b>1</b><span>Times Square billboard campaign</span></div></div>"""
     wall = "".join(f"""<a class="clogo" href="/projects/{p['slug']}/" data-rv>
   <span class="cname">{e(p['client'].split(' (')[0])}</span><span class="ccat">{e(p['category'])}</span>
   <span class="chov"><em>{e(p['summary'])}</em><b>View case study {ARROW}</b></span></a>""" for p in PROJECTS)
@@ -268,7 +268,7 @@ def page_testimonials():
 {hero}
 <section class="sec csec csec-shared"><div class="wrap">
   <div class="head2"><div><div class="eyebrow lime">Selected clients</div><h2>Designed for teams that set the bar.</h2></div><a class="btn ghost dark" href="/projects/">All case studies {ARROW}</a></div>
-  <div class="cwall">{wall}</div>
+  <div class="cwall">{wall}<a class="clogo cnext" href="/contact/" style="--span:{4 - len(PROJECTS) % 4}" data-rv><span class="cname">Your team next?</span><span class="ccat">Start a project {ARROW}</span></a></div>
 </div></section></div>
 <section class="sec"><div class="wrap">
   <div class="eyebrow">What we shipped</div><h2>Results, not adjectives.</h2>
