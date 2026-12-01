@@ -227,14 +227,47 @@ def page_about():
 
 def page_testimonials():
     T = TESTIMONIALS_PAGE
-    cards = "".join(f"""<figure class="quote{' qbig' if k == 0 else ''}" data-rv>
-  {'<span class="sample">Sample</span>' if t.get('sample') else ''}
+    right = """<div class="mk2 statcard cstat"><div><b>8</b><span>flagship projects</span></div><div><b>4</b><span>venture &amp; AI companies</span></div><div><b>1</b><span>Times Square billboard campaign</span></div></div>"""
+    wall = "".join(f"""<a class="clogo" href="/projects/{p['slug']}/" data-rv>
+  <span class="cname">{e(p['client'].split(' (')[0])}</span><span class="ccat">{e(p['category'])}</span>
+  <span class="chov"><em>{e(p['summary'])}</em><b>View case study {ARROW}</b></span></a>""" for p in PROJECTS)
+    feat = [BYSLUG[s] for s in ("hp-workforce-experience", "gyde-health", "playground", "lightspeed")]
+    results = "".join(f"""<a class="cres{' cres-big' if k == 0 else ''}" href="/projects/{p['slug']}/" data-rv>
+  <div class="cimg">{img(B.project_images(p)[0], p['name'] + ' — ' + p['summary'], sizes='(max-width: 760px) 100vw, 700px')}</div>
+  <div class="cmeta"><span class="tag">{e(p['client'])}</span><h3>{e(p['summary'])}</h3><p>{e(p['result'])}</p><span class="more">View case study {ARROW}</span></div></a>""" for k, p in enumerate(feat))
+    real = [t for t in TESTIMONIALS if not t.get("sample")]
+    quotes = ""
+    if real:
+        quotes = "".join(f"""<figure class="quote{' qbig' if k == 0 else ''}" data-rv>
   <svg class="qmark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h6v12zm19 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h6v12z" fill="#c8f03c"/></svg>
   <blockquote>{e(t['quote'])}</blockquote>
-  <figcaption><span class="av2">{e(t['name'][:1])}</span><div><b>{e(t['name'])}</b><small>{e(t['role'])}</small></div></figcaption>
-</figure>""" for k, t in enumerate(TESTIMONIALS))
-    cards += f'<a class="quote qnext" href="/contact/" data-rv><h3>Your project could be next.</h3><p>Tell us what you’re working on — we reply within one business day.</p><span class="more">Start a project {ARROW}</span></a>'
-    body = phero(T["eyebrow"], T["title"], T["lead"], pal="testimonials") + f'<section class="sec pt0"><div class="wrap qgrid">{cards}</div></section>'
+  <figcaption><span class="av2">{e(t['name'][:1])}</span><div><b>{e(t['name'])}</b><small>{e(t['role'])}{', ' + e(t['company']) if t.get('company') else ''}</small></div>{f'<a class="qsrc" href="{e(t["url"])}" target="_blank" rel="noopener">Source ↗</a>' if t.get('url') else ''}</figcaption>
+</figure>""" for k, t in enumerate(real))
+        quotes = f'<section class="sec"><div class="wrap"><div class="eyebrow">In their words</div><h2>What clients say</h2><div class="qgrid" style="margin-top:40px">{quotes}</div></div></section>'
+    review = f"""<section class="sec soft" id="review"><div class="wrap revgrid">
+  <div><div class="eyebrow">Worked with us?</div><h2>Leave a review</h2><p class="sub">Two or three sentences about working with Norvel help other teams decide. We only publish reviews with your name and your permission.</p></div>
+  <form class="cform revform" action="mailto:{SITE['email']}" method="post" data-cform data-kind="review" data-email="{SITE['email']}" data-endpoint="" novalidate>
+    <div class="frow"><label class="fld"><span>Name *</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label class="fld"><span>Email *</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label></div>
+    <div class="frow"><label class="fld"><span>Role</span><input name="role" placeholder="e.g. Founder, Head of Marketing"></label>
+      <label class="fld"><span>Company</span><input name="company" autocomplete="organization" placeholder="Company"></label></div>
+    <label class="fld"><span>Your review *</span><textarea name="message" rows="4" required placeholder="What was it like to work with us, and what changed after launch?"></textarea></label>
+    <label class="ck2"><input type="checkbox" name="permission" value="yes" required> I agree that Norvel may publish this review with my name, role and company.</label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    <div class="ffoot"><button class="btn" type="submit">Send review {ARROW}</button><span class="fstat" aria-live="polite"></span></div>
+  </form>
+</div></section>"""
+    body = phero(T["eyebrow"], T["title"], T["lead"], right, pal="testimonials") + f"""
+<section class="sec csec"><div class="pbg pbg-work" aria-hidden="true"></div><div class="wrap">
+  <div class="head2"><div><div class="eyebrow lime">Selected clients</div><h2>Designed for teams that set the bar.</h2></div><a class="btn ghost dark" href="/projects/">All case studies {ARROW}</a></div>
+  <div class="cwall">{wall}</div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="eyebrow">What we shipped</div><h2>Results, not adjectives.</h2>
+  <div class="cresgrid">{results}</div>
+</div></section>
+{quotes}
+{review}"""
     return body
 
 
@@ -312,7 +345,7 @@ def build_all(out, shell):
     for sp in SERVICE_PAGES:
         out(f"services/{sp['slug']}/index.html", shell(sp["seo_title"], sp["description"], page_service(sp), "services")); n += 1
     out("about/index.html", shell("About | Norvel", ABOUT_PAGE["lead"], page_about(), "about")); n += 1
-    out("testimonials/index.html", shell("Testimonials | Norvel", TESTIMONIALS_PAGE["lead"], page_testimonials(), "testimonials")); n += 1
+    out("testimonials/index.html", shell("Clients | Norvel", TESTIMONIALS_PAGE["lead"], page_testimonials(), "testimonials")); n += 1
     out("contact/index.html", shell("Contact | Norvel", CONTACT_PAGE["lead"], page_contact(), "contact", with_cta=False)); n += 1
     out("insights/index.html", shell("Insights | Norvel", "Notes on design, Webflow and AI-native studios.", page_insights(), "insights")); n += 1
     for q in POSTS:

@@ -314,18 +314,15 @@ SERVICES_PAGE = {
 }
 
 TESTIMONIALS_PAGE = {
-    "eyebrow": "Testimonials",
-    "title": "What clients say",
-    "lead": "Feedback from the people we work with. We’re a new studio — this page grows with every project we ship.",
+    "eyebrow": "Clients",
+    "title": "Trusted by teams building what’s next.",
+    "lead": "From AI-driven enterprise platforms to venture firms and consumer brands — who we’ve designed for, and what we shipped.",
 }
 
-# SAMPLE CONTENT — replace with real client quotes before launch.
-# While "sample" is True, a visible "Sample" label is shown on the card.
+# Real client quotes only (name, role, company, optional "url" to the source, e.g. a LinkedIn recommendation).
+# The "In their words" section appears automatically once this list has entries.
 TESTIMONIALS = [
-    {"quote": "Clear communication, thoughtful design and a result beyond what we expected. It felt like having an in-house team.", "name": "Client name", "role": "Founder, Company", "sample": True},
-    {"quote": "They explored more directions in a week than our last agency did in a month — and the final identity is exactly us.", "name": "Client name", "role": "Marketing Lead, Company", "sample": True},
-    {"quote": "Our Webflow site is fast, easy to update and finally looks like the product we’re building.", "name": "Client name", "role": "Head of Growth, Company", "sample": True},
-    {"quote": "Brand, website and launch handled by one team. No hand-offs, no surprises, just steady progress.", "name": "Client name", "role": "CEO, Company", "sample": True},
+    # {"quote": "…", "name": "Full Name", "role": "Title", "company": "Company", "url": "https://www.linkedin.com/in/…"},
 ]
 
 CONTACT_PAGE = {

@@ -57,7 +57,7 @@ def org_node():
         "alternateName": "Norvel",
         "url": SITE["url"] + "/",
         "logo": {"@type": "ImageObject", "url": SITE["url"] + "/assets/img/norvel-logo-lime.svg"},
-        "image": SITE["url"] + "/assets/img/og-daylight.png",
+        "image": SITE["url"] + "/assets/img/og-glass.jpg",
         "email": SITE["email"],
         "description": SITE["description"],
         "slogan": "Senior design. Shipped at AI speed.",
@@ -189,7 +189,7 @@ def head(title, desc, path, ld=None, crumbs=None, og_type="website", og_image=No
     full = title or SEO_HOME_TITLE
     desc = desc if len(desc) <= 158 else desc[:155].rsplit(" ", 1)[0] + "…"
     ld_html = jsonld(path, title or full, desc, ld or [], crumbs)
-    og_img = og_image or f"{SITE['url']}/assets/img/og-daylight.png"
+    og_img = og_image or f"{SITE['url']}/assets/img/og-glass.jpg"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1026,7 +1026,7 @@ def page_insights():
 
 def post_og(q):
     f = f"/assets/img/posts/{q['slug']}-og.jpg"
-    return f if os.path.exists(os.path.join(PUB, f.lstrip("/"))) else "/assets/img/og-daylight.png"
+    return f if os.path.exists(os.path.join(PUB, f.lstrip("/"))) else "/assets/img/og-glass.jpg"
 
 
 def page_post(q):

@@ -303,7 +303,7 @@ void main(){
     form.addEventListener("submit", async ev => {
       ev.preventDefault();
       let ok = true;
-      form.querySelectorAll("[required]").forEach(f => { const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value)); f.closest(".fld").classList.toggle("err", bad); if (bad) ok = false; });
+      form.querySelectorAll("[required]").forEach(f => { const bad = (f.type === "checkbox" ? !f.checked : !f.value.trim()) || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value)); (f.closest(".fld") || f.closest(".ck2")).classList.toggle("err", bad); if (bad) ok = false; });
       if (!ok) { st.textContent = "Please fill in the highlighted fields."; return; }
       if (form._gotcha && form._gotcha.value) return;
       const d = new FormData(form), svc = d.getAll("services").join(", "), ep = form.dataset.endpoint;
@@ -313,8 +313,10 @@ void main(){
         catch (e) { st.textContent = "Something went wrong. Email us at " + form.dataset.email; }
         return;
       }
-      const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nCompany: ${d.get("company") || "-"}\nServices: ${svc || "-"}\nBudget: ${d.get("budget") || "-"}\n\n${d.get("message")}`;
-      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("New project — " + d.get("name"))}&body=${encodeURIComponent(body)}`;
+      const rev = form.dataset.kind === "review";
+      const body = rev ? `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nRole: ${d.get("role") || "-"}\nCompany: ${d.get("company") || "-"}\nPermission to publish: yes\n\n${d.get("message")}`
+        : `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nCompany: ${d.get("company") || "-"}\nServices: ${svc || "-"}\nBudget: ${d.get("budget") || "-"}\n\n${d.get("message")}`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent((rev ? "Review — " : "New project — ") + d.get("name"))}&body=${encodeURIComponent(body)}`;
       st.textContent = "Opening your email app…";
     });
   });
