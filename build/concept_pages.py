@@ -1,4 +1,5 @@
 """Concept A ("Daylight") — every page except Home. Called from concept.main()."""
+import os
 import re
 from html import escape as e
 from urllib.parse import urlparse
@@ -82,7 +83,9 @@ def steps(items, title, eyebrow="Process", sub=""):
 
 def project_card(p, big=False):
     cover = B.project_images(p)[0]
+    dom = urlparse(p.get("url", "")).netloc.replace("www.", "") or "norvelstudio.com"
     return f"""<a class="pjcard{' pj-big' if big else ''}" href="/projects/{p['slug']}/" data-cat="{e(p['category'].lower())}" data-rv>
+  <div class="pjbar" aria-hidden="true"><i></i><i></i><i></i><span>{e(dom)}</span></div>
   <div class="pjimg">{img(cover, p['name'] + ' — ' + p['summary'], sizes='(max-width: 760px) 100vw, 600px')}</div>
   <div class="pjmeta"><span class="tag">{e(p['category'])}</span><h3>{e(p['name'])}</h3><p>{e(p['card'])}</p><span class="more">View case study {ARROW}</span></div>
 </a>"""
@@ -92,6 +95,7 @@ def dev_card(p):
     """Teaser for client work still in development: no link, no case study, abstract cover."""
     cover = B.project_images(p)[0]
     return f"""<article class="pjcard pjdev" data-cat="{e(p['category'].lower())}" data-rv>
+  <div class="pjbar" aria-hidden="true"><i></i><i></i><i></i><span>{e(p['status'].lower())}</span></div>
   <div class="pjimg">{img(cover, p['name'] + ' — ' + p['status'], sizes='(max-width: 760px) 100vw, 600px')}<span class="devbadge"><i></i>{e(p['status'])}</span></div>
   <div class="pjmeta"><span class="tag">{e(p['category'])}</span><h3>{e(p['name'])}</h3><p>{e(p['card'])}</p><span class="more muted">Case study at launch</span></div>
 </article>"""
@@ -108,7 +112,7 @@ def page_projects():
     cards = "".join(project_card(p) for p in PROJECTS) + "".join(dev_card(p) for p in IN_DEVELOPMENT)
     right = f'<div class="mk2 statcard"><b>{len(PROJECTS)}</b><span>case studies across venture, AI, enterprise and consumer brands</span><div class="logos2">' + "".join(f'<i>{e(p["client"])}</i>' for p in PROJECTS[:6]) + "</div></div>"
     body = phero("Work", PROJECTS_PAGE["title"], PROJECTS_PAGE["lead"], right, pal="work") + f"""
-<section class="sec pt0"><div class="wrap">
+<section class="sec pjsec"><div class="pbg pbg-work" aria-hidden="true"></div><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{chips}</div>
   <div class="pjgrid" id="pjgrid">{cards}</div>
 </div></section>"""
@@ -264,6 +268,9 @@ def page_contact():
 
 
 def post_art(q):
+    thumb = f"/assets/img/posts/{q['slug']}.jpg"
+    if os.path.exists(os.path.join(B.PUB, thumb.lstrip("/"))):
+        return f'<div class="postart postart--img">{img(thumb, q["title"], sizes="(max-width: 760px) 100vw, 640px")}</div>'
     return f'<div class="postart" aria-hidden="true"><div class="pgr pgr-c"></div><div class="mk pa-card"><strong class="h6">{e(q["category"])}</strong><p>{e(q["read"])}</p><div class="pa-l"><i></i><i></i><i style="width:60%"></i></div></div></div>'
 
 

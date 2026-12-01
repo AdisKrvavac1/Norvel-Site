@@ -473,6 +473,52 @@ AUTHOR = {"name": "Adis Krvavac", "role": "Founder, Norvel Studio"}
 
 POSTS = [
     {
+        "slug": "senior-led-ai-studio-vs-fully-automated-ai-services",
+        "title": "Senior-led AI studio vs fully automated AI services: what you actually get",
+        "seo_title": "Senior-Led AI Design Studio vs Fully Automated AI Services | Norvel",
+        "description": "Fully automated AI services promise websites and apps without people. Here is where automation shines, where it breaks, and why a senior-led, AI-native studio is the safer bet for work that represents your brand.",
+        "date": "2026-12-01",
+        "read": "6 min read",
+        "category": "AI-native",
+        "excerpt": "Automation can write the code. It can’t own the outcome. Where fully automated AI services shine, where they break — and what a senior-led, AI-native studio does differently.",
+        "body": [
+            ("p", "A new kind of vendor has appeared in the last two years: services that promise a website, an app or a whole product with almost no people involved. You describe what you want, an AI pipeline designs and builds it, and you get a link. For some jobs, that is genuinely great."),
+            ("p", "We are an AI-native studio ourselves — AI is in every part of how we work. So this isn’t an argument against AI. It is an argument about who is accountable for the result, and why that matters more than how fast the first draft appears."),
+            ("h2", "Where fully automated services shine"),
+            ("ul", [
+                "**Throwaway and internal tools** — a quick dashboard, a prototype to test an idea, an internal form.",
+                "**Well-trodden patterns** — a standard landing page or CRUD app where the brief is obvious and the stakes are low.",
+                "**Price-first decisions** — when “good enough by Friday” beats “right”.",
+            ]),
+            ("p", "If that is your situation, a fully automated service can be the right call. Be honest about it, and you will save time and money."),
+            ("h2", "Where automation breaks"),
+            ("p", "The problems start when the work has to represent your brand, serve real customers and live for years. In our experience, five things go wrong."),
+            ("ol", [
+                "**Ambiguity.** Real briefs are fuzzy and sometimes contradictory. A model fills the gaps with the most average answer; a senior designer asks the question that changes the project.",
+                "**Taste and positioning.** Automation optimises for “looks like a good website”. Your brand needs to look like you — and unlike your three closest competitors.",
+                "**Edge cases.** Accessibility, performance on slow phones, empty states, error states, legal copy, content that is longer than the mock-up. These are where users actually get stuck.",
+                "**Ownership after launch.** Someone has to understand the codebase, the CMS structure and the decisions behind them when you need the next page, the next feature or a fix at 9 pm.",
+                "**Accountability.** When a pipeline gets it wrong, there is nobody whose name is on the work. When we get it wrong, there is — and we fix it.",
+            ]),
+            ("h2", "What a senior-led, AI-native studio does differently"),
+            ("p", "We use AI where it is strongest and people where they are irreplaceable:"),
+            ("ul", [
+                "**AI explores, seniors decide.** We generate ten directions in the time a traditional agency books a kickoff — then a senior designer picks, combines and refines the one worth building.",
+                "**AI accelerates the build, seniors own the system.** Code, content and components are produced faster, but structured, reviewed and documented by the people who will maintain them.",
+                "**One team, end to end.** The person you brief is the person designing and shipping. No account managers, no hand-offs, no context lost between tools.",
+                "**Real QA.** Accessibility, Core Web Vitals, SEO and cross-device testing are done by people who know what “done” looks like.",
+            ]),
+            ("h2", "Speed is no longer the difference"),
+            ("p", "A few years ago, the choice was “fast and cheap” or “good and slow”. AI has collapsed that trade-off — for everyone who uses it well. A senior-led studio working with AI ships a production site in about two weeks. So the real question is no longer how fast you get a first version, but how good the version is that your customers will see, and who stands behind it."),
+            ("h2", "How to choose"),
+            ("ul", [
+                "If the work is internal, temporary or low-stakes: a fully automated service is probably enough.",
+                "If the work is your brand, your main website or a product customers pay for: work with people who will own the outcome — and who use AI to give you more of their time, not less.",
+            ]),
+            ("p", "That second case is exactly what we built Norvel for: senior design judgment, shipped at AI speed. If you are weighing options for your next website or product, we are happy to give you an honest recommendation — even if it is “you don’t need us for this one”."),
+        ],
+    },
+    {
         "slug": "webflow-vs-wordpress-b2b-marketing-site",
         "title": "Webflow vs WordPress for B2B marketing sites: how to choose",
         "seo_title": "Webflow vs WordPress for B2B Marketing Sites (2026 Guide) | Norvel",

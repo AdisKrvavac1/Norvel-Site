@@ -37,6 +37,7 @@ Ways to work together: fixed-scope projects, monthly retainers, or a fractional 
 - [Brand & Identity](https://norvelstudio.com/services/brand-identity/): Brand identity design by Norvel: logo and mark systems, visual language, typography, colour, motion principles and brand guidelines built as a flexible system.
 
 ## Insights
+- [Senior-led AI studio vs fully automated AI services: what you actually get](https://norvelstudio.com/insights/senior-led-ai-studio-vs-fully-automated-ai-services/): Fully automated AI services promise websites and apps without people. Here is where automation shines, where it breaks, and why a senior-led, AI-native studio is the safer bet for work that represents your brand.
 - [Webflow vs WordPress for B2B marketing sites: how to choose](https://norvelstudio.com/insights/webflow-vs-wordpress-b2b-marketing-site/): Webflow or WordPress for your B2B website? A practical comparison of editing, performance, security, SEO, flexibility and cost of ownership — and when each is the right call.
 
 ## Pages

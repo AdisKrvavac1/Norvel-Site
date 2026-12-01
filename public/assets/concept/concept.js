@@ -240,6 +240,43 @@ void main(){
   return problem;
   })() : null;
 
+  /* work: cover flow */
+  (() => {
+    const cf = $("#cflow"); if (!cf) return;
+    const fr = $$(".cfr", cf), dots = $$(".cfdot"), n = fr.length, info = $(".cfinfo");
+    const cft = $("#cft"), cfn = $("#cfn"), cfc = $("#cfc"), cfl = $("#cfl");
+    let a = 0, timer = 0, vis = false, hover = false;
+    const L = [[0, 0, 1, 1], [.66, 38, .8, .6], [1.02, 48, .66, .35]];
+    function place() {
+      fr.forEach((f, i) => {
+        let d = i - a; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+        const ad = Math.abs(d), s = Math.sign(d), l = L[Math.min(ad, 2)];
+        f.style.transform = `translateX(calc(var(--fw) * ${s * l[0]})) rotateY(${-s * l[1]}deg) scale(${l[2]})`;
+        f.style.filter = ad ? `brightness(${l[3]})` : ""; f.style.opacity = ad > 2 ? 0 : 1;
+        f.style.zIndex = 10 - ad; f.style.pointerEvents = ad > 2 ? "none" : "";
+        f.classList.toggle("c", !ad); f.tabIndex = ad ? -1 : 0; f.setAttribute("aria-hidden", ad ? "true" : "false");
+      });
+      dots.forEach((d, i) => d.classList.toggle("on", i === a));
+      const f = fr[a]; info.classList.add("sw");
+      setTimeout(() => { cft.textContent = f.dataset.tag; cfn.textContent = f.dataset.name; cfc.textContent = f.dataset.card; cfl.href = f.getAttribute("href"); info.classList.remove("sw"); }, 200);
+    }
+    const go = i => { a = (i + n) % n; place(); };
+    const auto = () => { clearInterval(timer); if (!reduce && vis && !hover) timer = setInterval(() => go(a + 1), 5000); };
+    fr.forEach((f, i) => f.addEventListener("click", ev => { if (i !== a) { ev.preventDefault(); go(i); auto(); } }));
+    dots.forEach((d, i) => d.addEventListener("click", () => { go(i); auto(); }));
+    $(".cfarr.prev").addEventListener("click", () => { go(a - 1); auto(); });
+    $(".cfarr.next").addEventListener("click", () => { go(a + 1); auto(); });
+    let x0 = null, moved = false;
+    cf.addEventListener("pointerdown", ev => { x0 = ev.clientX; moved = false; });
+    cf.addEventListener("pointerup", ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; go(a + (dx < 0 ? 1 : -1)); auto(); } });
+    cf.addEventListener("click", ev => { if (moved) { ev.preventDefault(); moved = false; } }, true);
+    cf.addEventListener("keydown", ev => { if (ev.key === "ArrowRight") { go(a + 1); auto(); } if (ev.key === "ArrowLeft") { go(a - 1); auto(); } });
+    cf.addEventListener("mouseenter", () => { hover = true; auto(); }); cf.addEventListener("mouseleave", () => { hover = false; auto(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { vis = en.isIntersecting; auto(); }).observe(cf); else { vis = true; auto(); }
+    document.addEventListener("visibilitychange", () => { vis = !document.hidden && vis; auto(); });
+    place();
+  })();
+
   /* modal */
   const pm = $("#pmodal");
   if (pm) {

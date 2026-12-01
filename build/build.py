@@ -1024,6 +1024,11 @@ def page_insights():
           "/insights/", ld=ld, crumbs=[("Insights", "/insights/")]) + body + footer())
 
 
+def post_og(q):
+    f = f"/assets/img/posts/{q['slug']}-og.jpg"
+    return f if os.path.exists(os.path.join(PUB, f.lstrip("/"))) else "/assets/img/og-daylight.png"
+
+
 def page_post(q):
     import datetime
     path = f"/insights/{q['slug']}/"
@@ -1031,7 +1036,7 @@ def page_post(q):
     ld = [{"@type": "BlogPosting", "@id": SITE["url"] + path + "#article", "headline": q["title"], "description": q["description"],
            "datePublished": q["date"], "dateModified": q["date"], "url": SITE["url"] + path, "mainEntityOfPage": SITE["url"] + path,
            "author": {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "worksFor": {"@id": ORG_ID}},
-           "publisher": {"@id": ORG_ID}, "image": SITE["url"] + "/assets/img/og-daylight.png", "articleSection": q["category"],
+           "publisher": {"@id": ORG_ID}, "image": SITE["url"] + post_og(q), "articleSection": q["category"],
            "inLanguage": "en"}]
     body = f"""{nav()}
 <main id="main">
@@ -1048,7 +1053,7 @@ def page_post(q):
 </main>
 """
     write(path.strip("/") + "/index.html", head(q["seo_title"], q["description"], path, ld=ld, og_type="article",
-          crumbs=[("Insights", "/insights/"), (q["title"], path)]) + body + footer())
+          crumbs=[("Insights", "/insights/"), (q["title"], path)], og_image=SITE["url"] + post_og(q)) + body + footer())
 
 
 if __name__ == "__main__":
