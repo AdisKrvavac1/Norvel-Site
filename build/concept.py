@@ -195,10 +195,10 @@ NAVL = [("Work", "/projects/", "projects"), ("Services", "/services/", "services
 
 def cta():
     words = "".join(f'<span class="w"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(CTA["title"].split()))
-    return f"""<section class="cta cta-glass"><div class="glass ctag" data-pal="#c8f03c,#5b8cff" data-geo="2" data-mk="1" data-st=".9" data-period="16" aria-hidden="true"><canvas class="glcv"></canvas></div>
+    return f"""<section class="cta cta-glass"><div class="glass ctag" data-pal="#c8f03c,#5b8cff" data-geo="1" data-ang="0.52" data-mk="1" data-st="1.1" data-period="16" aria-hidden="true"><canvas class="glcv"></canvas></div>
   <div class="ctachips" aria-hidden="true"><span class="cc c1"><b></b>Open for new projects</span><span class="cc c2">Senior-led · AI-accelerated</span><span class="cc c3">Reply within 1 business day</span></div>
   <div class="wrap ctain"><h2 class="ctah" data-rv>{words.strip()}</h2><p>{e(CTA["copy"])}</p>
-  <div class="ctas"><a class="btn mag" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div>
+  <div class="ctas"><a class="btn ctabtn" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div>
 </section>"""
 
 
