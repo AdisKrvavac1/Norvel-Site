@@ -226,6 +226,8 @@ PROJECTS = [
     {
         "slug": "gtm10-awards",
         "name": "GTM10 Awards",
+        "video_link": "https://www.linkedin.com/posts/stefan-bader_two-years-in-and-the-gtm10-awards-keep-surprising-ugcPost-7469746847893573634-4jeL",
+        "video_embed": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7469746847893573634?compact=1",
         "summary": "Billboards for the Nasdaq Tower, Times Square",
         "category": "Out-of-home · Billboards",
         "url": "",
