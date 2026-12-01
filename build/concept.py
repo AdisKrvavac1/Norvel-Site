@@ -60,6 +60,26 @@ def work_cards():
     return "".join(out)
 
 
+def cover_flow():
+    """Cover-flow carousel of all case studies (centre frame + 3D side frames)."""
+    from urllib.parse import urlparse
+    frames, dots = [], []
+    for i, p in enumerate(PROJECTS):
+        dom = urlparse(p.get("url", "")).netloc.replace("www.", "") or "norvelstudio.com"
+        frames.append(f'<a class="cfr" href="/projects/{p["slug"]}/" data-i="{i}" data-tag="{e(p["category"])}" data-name="{e(p["name"])}" data-card="{e(p["card"])}" aria-label="{e(p["name"])} — case study">'
+                      f'<div class="cfbar" aria-hidden="true"><i></i><i></i><i></i><span>{e(dom)}</span></div>'
+                      f'<div class="cfimg">{_pic(f"/assets/work/{p["slug"]}/01.jpg", p["name"] + " — " + p["summary"], "(max-width: 760px) 86vw, 680px")}</div></a>')
+        dots.append(f'<button class="cfdot{" on" if i == 0 else ""}" data-i="{i}" aria-label="Show {e(p["name"])}"></button>')
+    p0 = PROJECTS[0]
+    return f"""<div class="cflow" id="cflow" aria-roledescription="carousel" aria-label="Selected case studies">
+    {"".join(frames)}
+    <button class="cfarr prev" aria-label="Previous project">{ARROW}</button><button class="cfarr next" aria-label="Next project">{ARROW}</button>
+  </div>
+  <div class="cfinfo" aria-live="polite"><div><h3><span class="tag" id="cft">{e(p0["category"])}</span><span id="cfn">{e(p0["name"])}</span></h3><p id="cfc">{e(p0["card"])}</p></div>
+    <a class="btn" id="cfl" href="/projects/{p0["slug"]}/">View case study {ARROW}</a></div>
+  <div class="cfnav"><div class="cfdots">{"".join(dots)}</div><a class="cfall" href="/projects/">All {len(PROJECTS)} case studies {ARROW}</a></div>"""
+
+
 def services_bento():
     (b_t, b_d, _), (w_t, w_d, _), (d_t, d_d, _), (s_t, s_d, _) = SERVICES["items"][:4]
     return f'''
@@ -256,10 +276,9 @@ def home():
 </div></section>
 <div class="pmodal" id="pmodal" hidden><div class="pmbox" role="dialog" aria-modal="true" aria-labelledby="pmt"><button class="pmx" id="pmx" aria-label="Close">×</button><div class="eyebrow" id="pme"></div><h3 id="pmt"></h3><p id="pmp"></p><a class="btn" href="/contact/">Start a project {ARROW}</a></div></div>
 
-<section class="sec soft" id="work"><div class="wrap">
-  <div class="head2"><div><div class="eyebrow">Selected work</div><h2>Websites for teams building what’s next.</h2></div>
-    <a class="btn ghost dark" href="/projects/">All {len(PROJECTS)} case studies {ARROW}</a></div>
-  <div class="wgrid">{work_cards()}</div>
+<section class="sec cfsec" id="work"><div class="pbg pbg-work" aria-hidden="true"></div><div class="wrap">
+  <div class="cfhead"><div class="eyebrow">Selected work</div><h2>Websites for teams building what’s next.</h2></div>
+  {cover_flow()}
 </div></section>
 
 <section class="sec" id="services"><div class="wrap">
