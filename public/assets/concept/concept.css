@@ -669,3 +669,24 @@ body.lock{overflow:hidden}
 .eyebrow.lime{color:var(--lime)}
 .sec.dark .eyebrow{color:var(--lime)}
 .sec.dark .sub,.mcard p,.eng.hl p,.qnext p{color:#a7b0bc}
+
+/* hero: fractal-glass WebGL background (dark + lime) */
+.glass{background:#05080d}
+.glass canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+.glass.on canvas{opacity:1}
+.glass.noglass{background:radial-gradient(60% 80% at 75% 35%,#cbff3a 0,#4e7a12 32%,#0b1420 70%,#05080d 100%)}
+.hero-glass h1{color:#fff;mix-blend-mode:normal}
+.hero-glass .lead{color:rgba(255,255,255,.78)}
+.hero-glass .chip{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.hero-glass .chip:hover{background:rgba(255,255,255,.18)}
+.hero-glass .chip b{background:var(--lime);color:var(--ink)}
+.hero-glass .ctas .btn:not(.ghost){background:var(--lime);color:var(--ink)}
+.hero-glass .ctas .btn:not(.ghost):hover{box-shadow:0 10px 30px -10px rgba(200,240,60,.6)}
+.hero-glass .ctas .btn.ghost{color:#fff;background:rgba(11,14,19,.55);padding:0 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body:has(.hero-glass) .nav:not(.solid):not(.open){color:#fff}
+body:has(.hero-glass) .nav:not(.solid):not(.open) .brand .logo{color:#fff}
+body:has(.hero-glass) .nav:not(.solid):not(.open) .navcta{background:var(--lime);color:var(--ink)}
+body:has(.hero-glass) .nav:not(.solid):not(.open) .burger span,
+body:has(.hero-glass) .nav:not(.solid):not(.open) .burger:before,
+body:has(.hero-glass) .nav:not(.solid):not(.open) .burger:after{background:#fff}
+@media(max-width:760px){body:has(.hero-glass) .nav:not(.solid):not(.open){background:rgba(5,8,13,.45);box-shadow:0 1px 0 rgba(255,255,255,.06)}body:has(.hero-glass) .nav:not(.solid):not(.open):before{background:#05080d}.grad.glass{height:700px;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}}

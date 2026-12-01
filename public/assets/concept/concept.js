@@ -34,6 +34,57 @@
     grads.forEach(g => io.observe(g.cv));
   }
 
+  /* hero: "fractal glass" WebGL background (Norvel palette). ~3 KB of code instead of a video:
+     no download, sharp at any DPR, pauses off-screen / in background tabs. */
+  const GLASS = (() => {
+    const cv = $(".glcv"); if (!cv) return null;
+    const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    if (!gl) { cv.parentNode.classList.add("noglass"); return null; }
+    const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const FS = `precision highp float;
+uniform vec2 R;uniform float T,S,D,M;
+const float TAU=6.2831853;
+vec3 h(float r,float g,float b){return vec3(r,g,b)/255.;}
+vec3 pal(float s){s=fract(s);
+ float P[14];vec3 C[14];
+ P[0]=.0;C[0]=h(5.,8.,13.);P[1]=.1;C[1]=h(11.,20.,32.);P[2]=.2;C[2]=h(19.,37.,54.);P[3]=.28;C[3]=h(29.,58.,69.);
+ P[4]=.36;C[4]=h(12.,24.,34.);P[5]=.44;C[5]=h(7.,11.,16.);P[6]=.52;C[6]=h(26.,42.,28.);P[7]=.59;C[7]=h(78.,122.,18.);
+ P[8]=.66;C[8]=h(166.,224.,30.);P[9]=.72;C[9]=h(203.,255.,58.);P[10]=.78;C[10]=h(236.,255.,180.);P[11]=.84;C[11]=h(143.,207.,42.);
+ P[12]=.91;C[12]=h(32.,54.,30.);P[13]=1.;C[13]=h(5.,8.,13.);
+ vec3 c=C[0];for(int i=0;i<13;i++){if(s>=P[i]&&s<=P[i+1])c=mix(C[i],C[i+1],(s-P[i])/(P[i+1]-P[i]));}return c;}
+float hash(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+ vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+ float st=S*D,idx=floor(px.x/st),f=(px.x-idx*st)/st;
+ float U=(idx+.5+(f-.5)*.5)*st/R.x, V=(px.y-f*S*1.75*D)/R.y, A=R.x/R.y;
+ float sh=.80+.32*pow(f,1.6)-.18*exp(-pow(f/.06,2.))+.10*exp(-pow((f-.93)/.04,2.));
+ float p=TAU*T;
+ float wu=U+.06*sin(1.8*V*TAU/2.+p)+.03*sin(5.1*U+3.2*V-2.*p);
+ float wv=V+.04*cos(2.4*U*TAU/2.-p)+.02*sin(3.9*V-3.1*U+2.*p);
+ float s=.62*wu-.52*wv+.09*sin(2.6*wv+1.7*wu+p)+.05*sin(p)+.62;
+ vec2 uv=px/R;
+ /* keep the copy readable: darker where the text sits (left on desktop, top on mobile) */
+ float rd=M>.5?mix(.32,1.,smoothstep(.55,1.,uv.y)):mix(.2,1.,smoothstep(.18,.72,uv.x));
+ vec3 col=pal(s)*sh*rd;
+ col+=(hash(px+fract(T*61.)*500.)-.5)*.05;
+ gl_FragColor=vec4(col,1.);}`;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uD = U("D"), uM = U("M");
+    let dpr = 1, vis = true;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); };
+    size(); addEventListener("resize", size);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { vis = en.isIntersecting; }).observe(cv);
+    cv.parentNode.classList.add("on");
+    return (t, force) => {
+      if (!vis && !force) return;
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (t / 12) % 1); gl.uniform1f(uS, innerWidth < 760 ? 30 : 44);
+      gl.uniform1f(uD, dpr); gl.uniform1f(uM, innerWidth < 760 ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  })();
+
   const HERO = $("#site") ? (() => {
   /* hero UI (8 s loop) */
   const site = $("#site"), cur = $("#cur"), pg = $("#pg"), dep = $("#dep"), rings = $("#rings"), th = $("#th");
@@ -259,12 +310,13 @@
   function frame(t, force) {
     lastT = t; fN++;
     if (force || fN % 2 === 0) grads.forEach(g => { if (g.vis) grad(g, t); });   // gradients at ~30 fps
+    if (GLASS && (force || fN % 2 === 0)) GLASS(t, force);                        // hero glass at ~30 fps
     if (HERO && (force || seen.hero)) HERO(t);
     if (BENTO && (force || seen.bento)) BENTO(t);
     if (PROB && (force || seen.prob)) PROB(t);
     if (tabs.length && tabAuto && t - tabT > 5) { tabT = t; setTab((tabI + 1) % tabs.length); }
   }
-  addEventListener("resize", () => { grads.forEach(sizeG); grads.forEach(g => grad(g, lastT)); });
+  addEventListener("resize", () => { grads.forEach(sizeG); grads.forEach(g => grad(g, lastT)); if (GLASS) GLASS(lastT, true); });
   if (!isNaN(FIX)) { $$(".row").forEach(r => (r.style.animation = "none")); tabAuto = false; frame(FIX, true); }
   else if (reduce) frame(5.8, true);
   else { const t0 = performance.now(); (function L(n) { requestAnimationFrame(L); if (document.hidden) return; try { frame(Math.max(0, (n - t0) / 1000)); } catch (err) { console.error(err); } })(t0); }
