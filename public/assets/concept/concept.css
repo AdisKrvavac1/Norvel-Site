@@ -800,3 +800,4 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 .hero-glass .thumbs i{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
 .hero-glass .thumbs i.pick{background:var(--lime);border-color:#ecff9a;box-shadow:0 0 24px rgba(200,240,60,.65)}
 @media(prefers-reduced-motion:reduce){.hero-glass .card{animation:none}}
+@media(min-width:761px){.hero-glass .browser{top:10px}.hero-glass .lh{top:250px}.hero-glass .ai{top:340px}}
