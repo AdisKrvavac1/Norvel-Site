@@ -24,13 +24,35 @@ def frame(src, alt, url="", lazy=True, cls=""):
             f'<div class="fimg">{img(src, alt, lazy)}</div></figure>')
 
 
-def phero(eyebrow, title, lead, right="", crumbs=None, extra="", cls=""):
+# animated fractal-glass header backgrounds: two accent colours per page
+PALS = {
+    "work": ("#9a7cff", "#7fd4ff"), "services": ("#4fb3ff", "#6ef2c9"), "brand-identity": ("#ffb347", "#ff5fa2"),
+    "web-design": ("#a98bff", "#c8f03c"), "webflow-development": ("#5ab8ff", "#a98bff"), "saas-products": ("#3fe0b0", "#c8f03c"),
+    "about": ("#ffb347", "#c8f03c"), "testimonials": ("#ff6fae", "#a98bff"), "insights": ("#5ab8ff", "#ffb347"),
+    "contact": ("#c8f03c", "#6ef2c9"), "404": ("#ff5fa2", "#ffb347"),
+}
+PAL_CYCLE = [("#9a7cff", "#7fd4ff"), ("#ffb347", "#ff5fa2"), ("#3fe0b0", "#c8f03c"), ("#5ab8ff", "#a98bff"), ("#ff6fae", "#ffb347"), ("#c8f03c", "#7fd4ff")]
+
+
+def pal_for(key):
+    if key in PALS:
+        return PALS[key]
+    import zlib
+    return PAL_CYCLE[zlib.crc32(key.encode()) % len(PAL_CYCLE)]
+
+
+def glass_bg(key):
+    a, b = pal_for(key)
+    return f'<div class="grad grad-ph glass" aria-hidden="true" data-pal="{a},{b}"><canvas class="glcv"></canvas></div>'
+
+
+def phero(eyebrow, title, lead, right="", crumbs=None, extra="", cls="", pal=None):
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb">' + " <span>/</span> ".join(
             f'<a href="{u}">{e(n)}</a>' if u else f'<span>{e(n)}</span>' for n, u in crumbs) + "</nav>"
-    return f"""<section class="phero {cls}">
-  <div class="grad grad-ph" aria-hidden="true"><canvas class="gcv"></canvas></div>
+    return f"""<section class="phero phero-glass {cls}">
+  {glass_bg(pal or eyebrow.lower().replace(" & ", "-").replace(" ", "-"))}
   <div class="wrap phgrid{' phgrid--r' if right else ''}">
     <div class="phcopy">{cr}<div class="eyebrow">{e(eyebrow)}</div><h1 class="ph1">{e(title)}</h1><p class="lead">{e(lead)}</p>{extra}</div>
     {f'<div class="phright">{right}</div>' if right else ''}
@@ -85,7 +107,7 @@ def page_projects():
     chips = "".join(f'<button class="fchip{" on" if i == 0 else ""}" data-f="{"" if c == "All" else c.lower()}">{e(c)}</button>' for i, c in enumerate(cats))
     cards = "".join(project_card(p) for p in PROJECTS) + "".join(dev_card(p) for p in IN_DEVELOPMENT)
     right = f'<div class="mk2 statcard"><b>{len(PROJECTS)}</b><span>case studies across venture, AI, enterprise and consumer brands</span><div class="logos2">' + "".join(f'<i>{e(p["client"])}</i>' for p in PROJECTS[:6]) + "</div></div>"
-    body = phero("Work", PROJECTS_PAGE["title"], PROJECTS_PAGE["lead"], right) + f"""
+    body = phero("Work", PROJECTS_PAGE["title"], PROJECTS_PAGE["lead"], right, pal="work") + f"""
 <section class="sec pt0"><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{chips}</div>
   <div class="pjgrid" id="pjgrid">{cards}</div>
@@ -107,7 +129,7 @@ def page_project(i, p):
     first = "".join(frame(s, f'{p["name"]} — screen {k + 2}', p.get("url", "")) for k, s in enumerate(shots[:1]))
     rest = "".join(frame(s, f'{p["name"]} — screen {k + 3}', p.get("url", "")) for k, s in enumerate(shots[1:]))
     stp = "".join(f'<div class="scard" data-rv><span class="sn">{k + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for k, (a, b) in enumerate(p["steps"]))
-    body = phero(p["category"], p["name"], p["card"], right, crumbs=[("Work", "/projects/"), (p["name"], "")], cls="phero--case") + f"""
+    body = phero(p["category"], p["name"], p["card"], right, crumbs=[("Work", "/projects/"), (p["name"], "")], cls="phero--case", pal=p["slug"]) + f"""
 <section class="cover"><div class="wrap">{frame(imgs[0], p['name'] + ' — ' + p['summary'] + ' by Norvel', p.get('url', ''), lazy=False, cls='frame--hero')}</div></section>
 <section class="sec"><div class="wrap split">
   <div><div class="eyebrow">Overview</div><h2>{e(p['summary'])}</h2></div>
@@ -142,7 +164,7 @@ def page_services():
 </article>""")
     eng = "".join(f"""<div class="eng{' hl' if k == 1 else ''}" data-rv><h3>{e(a)}</h3><p>{e(b)}</p><ul class="checks">{''.join(f'<li>{CHECK}<span>{e(x)}</span></li>' for x in c)}</ul><a class="btn{'' if k == 1 else ' ghost dark'}" href="/contact/">Start a {e(a.lower())} {ARROW}</a></div>"""
                   for k, (a, b, c) in enumerate(SERVICES_PAGE["engagements"]))
-    body = phero(SERVICES_PAGE["eyebrow"], SERVICES_PAGE["title"], SERVICES_PAGE["lead"]) + f"""
+    body = phero(SERVICES_PAGE["eyebrow"], SERVICES_PAGE["title"], SERVICES_PAGE["lead"], pal="services") + f"""
 <section class="sec pt0"><div class="wrap pillars">{''.join(pillars)}</div></section>
 <section class="sec soft"><div class="wrap">
   <div class="eyebrow">Engagement</div><h2>{e(SERVICES_PAGE['engage_title'])}</h2>
@@ -159,7 +181,7 @@ def page_service(sp):
     ctas = f'<div class="ctas"><a class="btn" href="/contact/">Start a project {ARROW}</a><a class="btn ghost" href="/projects/">See our work ›</a></div>'
     dl = "".join(f'<div class="dcard" data-rv><span class="dico">{k + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for k, (a, b) in enumerate(sp["deliverables"]))
     work = "".join(any_card(s) for s in sp["work"])
-    body = phero(sp["pillar"], sp["title"], sp["lead"], right, crumbs=[("Services", "/services/"), (sp["pillar"], "")], extra=ctas, cls="phero--svc") + f"""
+    body = phero(sp["pillar"], sp["title"], sp["lead"], right, crumbs=[("Services", "/services/"), (sp["pillar"], "")], extra=ctas, cls="phero--svc", pal=sp["slug"]) + f"""
 <section class="sec"><div class="wrap split">
   <div><div class="eyebrow">Why it matters</div><h2>{e(sp['pillar'])}, done properly.</h2></div>
   <p class="big">{e(sp['intro'])}</p>
@@ -186,7 +208,7 @@ def page_about():
   <div class="arow"><b>1</b><span>senior point of contact</span></div>
 </div>"""
     story = "".join(f'<p data-rv>{e(x)}</p>' for x in A["story"])
-    body = phero(A["eyebrow"], A["title"], A["lead"], right) + f"""
+    body = phero(A["eyebrow"], A["title"], A["lead"], right, pal="about") + f"""
 <section class="sec"><div class="wrap split">
   <div><div class="eyebrow">Our story</div><h2>{e(A['story_title'])}</h2></div>
   <div class="story">{story}</div>
@@ -208,7 +230,7 @@ def page_testimonials():
   <figcaption><span class="av2">{e(t['name'][:1])}</span><div><b>{e(t['name'])}</b><small>{e(t['role'])}</small></div></figcaption>
 </figure>""" for k, t in enumerate(TESTIMONIALS))
     cards += f'<a class="quote qnext" href="/contact/" data-rv><h3>Your project could be next.</h3><p>Tell us what you’re working on — we reply within one business day.</p><span class="more">Start a project {ARROW}</span></a>'
-    body = phero(T["eyebrow"], T["title"], T["lead"]) + f'<section class="sec pt0"><div class="wrap qgrid">{cards}</div></section>'
+    body = phero(T["eyebrow"], T["title"], T["lead"], pal="testimonials") + f'<section class="sec pt0"><div class="wrap qgrid">{cards}</div></section>'
     return body
 
 
@@ -218,8 +240,8 @@ def page_contact():
     budgets = "".join(f'<label class="ck"><input type="radio" name="budget" value="{e(x)}"><span>{e(x)}</span></label>' for x in C["budgets"])
     details = "".join(f'<div class="dt"><small>{e(a)}</small>{f"<a href=mailto:{b}>{b}</a>" if "@" in b else f"<b>{e(b)}</b>"}</div>' for a, b in C["details"])
     action = C["form_endpoint"] or f"mailto:{SITE['email']}"
-    body = f"""<section class="phero contact">
-  <div class="grad grad-ph" aria-hidden="true"><canvas class="gcv"></canvas></div>
+    body = f"""<section class="phero phero-glass contact">
+  {glass_bg("contact")}
   <div class="wrap cgrid">
     <div class="phcopy"><div class="eyebrow">{e(C['eyebrow'])}</div><h1 class="ph1">{e(C['title'])}</h1><p class="lead">{e(C['lead'])}</p>
       <div class="dts">{details}</div>
@@ -250,15 +272,15 @@ def page_insights():
   {post_art(q)}
   <div class="postmeta"><div class="pm2"><span class="tag">{e(q['category'])}</span><span>{e(q['date'])} · {e(q['read'])}</span></div><h3>{e(q['title'])}</h3><p>{e(q['excerpt'])}</p><span class="more">Read article {ARROW}</span></div>
 </a>""" for k, q in enumerate(POSTS))
-    body = phero("Insights", "Notes on design, Webflow and AI-native studios", "Practical guides from the work we do every day — written for marketing teams and founders choosing how to build.") + f'<section class="sec pt0"><div class="wrap">{cards}</div></section>'
+    body = phero("Insights", "Notes on design, Webflow and AI-native studios", "Practical guides from the work we do every day — written for marketing teams and founders choosing how to build.", pal="insights") + f'<section class="sec pt0"><div class="wrap">{cards}</div></section>'
     return body
 
 
 def page_post(q):
     toc = "".join(f'<a href="#{re.sub(r"[^a-z0-9]+", "-", v.lower()).strip("-")}">{e(v)}</a>' for k, v in q["body"] if k == "h2")
     body = f"""<article>
-<section class="phero phero--post">
-  <div class="grad grad-ph" aria-hidden="true"><canvas class="gcv"></canvas></div>
+<section class="phero phero-glass phero--post">
+  {glass_bg(q["slug"])}
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a> <span>/</span> <span>{e(q['category'])}</span></nav>
     <div class="pm2"><span class="tag">{e(q['category'])}</span><span>{e(q['date'])} · {e(q['read'])}</span></div>
