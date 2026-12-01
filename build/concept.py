@@ -113,7 +113,7 @@ def model_cards():
 def personas():
     tabs = "".join(f'<button class="ptab{" on" if i == 0 else ""}" data-i="{i}" role="tab" aria-selected="{"true" if i == 0 else "false"}">{e(a)}</button>'
                    for i, (a, _, _) in enumerate(PERSONAS["items"]))
-    panes = "".join(f'<div class="ppane{" on" if i == 0 else ""}" role="tabpanel"><h3>{e(b)}</h3><p>{e(c)}</p><a class="btn" href="/contact/">Start a project {ARROW}</a></div>'
+    panes = "".join(f'<div class="ppane{" on" if i == 0 else ""}" role="tabpanel"><span class="pnum">0{i + 1} / 0{len(PERSONAS["items"])}</span><h3>{e(b)}</h3><p>{e(c)}</p><a class="btn" href="/contact/">Start a project {ARROW}</a></div>'
                     for i, (_, b, c) in enumerate(PERSONAS["items"]))
     return tabs, panes
 
@@ -194,9 +194,11 @@ NAVL = [("Work", "/projects/", "projects"), ("Services", "/services/", "services
 
 
 def cta():
-    return f"""<section class="cta"><div class="grad grad-cta" aria-hidden="true"><canvas class="gcv"></canvas></div>
-  <div class="wrap ctain"><h2>{e(CTA["title"])}</h2><p>{e(CTA["copy"])}</p>
-  <div class="ctas"><a class="btn" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div>
+    words = "".join(f'<span class="w"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(CTA["title"].split()))
+    return f"""<section class="cta cta-glass"><div class="glass ctag" data-pal="#c8f03c,#5b8cff" data-geo="2" data-mk="1" data-st=".9" data-period="16" aria-hidden="true"><canvas class="glcv"></canvas></div>
+  <div class="ctachips" aria-hidden="true"><span class="cc c1"><b></b>Open for new projects</span><span class="cc c2">Senior-led · AI-accelerated</span><span class="cc c3">Reply within 1 business day</span></div>
+  <div class="wrap ctain"><h2 class="ctah" data-rv>{words.strip()}</h2><p>{e(CTA["copy"])}</p>
+  <div class="ctas"><a class="btn mag" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div>
 </section>"""
 
 
@@ -294,8 +296,10 @@ def home():
 </div></section>
 
 <section class="sec" id="who"><div class="wrap">
-  <div class="eyebrow">{e(PERSONAS["eyebrow"])}</div><h2>{e(PERSONAS["title"])}</h2>
-  <div class="persona" data-rv><div class="ptabs" role="tablist">{tabs}</div><div class="ppanes">{panes}<div class="pviz" aria-hidden="true"><canvas class="gcv"></canvas>
+  <div class="head2"><div><div class="eyebrow">{e(PERSONAS["eyebrow"])}</div><h2>{e(PERSONAS["title"])}</h2></div><p class="sub">{e(PERSONAS["lead"])}</p></div>
+  <div class="persona pg2" data-rv data-pals="#c8f03c,#39d0ff|#9b6bff,#ff6b5a|#2de0b0,#ffb547">
+  <div class="glass pgbg" data-pal="#c8f03c,#39d0ff" data-geo="1" data-ang="-0.42" data-st="1.2" data-period="14" aria-hidden="true"><canvas class="glcv"></canvas></div>
+  <div class="ptabs" role="tablist"><span class="ptind" aria-hidden="true"><i></i></span>{tabs}</div><div class="ppanes">{panes}<div class="pviz" aria-hidden="true">
     <div class="pvset on" data-i="0"><div class="pvc pv-lp"><div class="pvbar"><i></i><i></i><i></i><span>campaign / spring-launch</span></div><div class="pvl"><i class="h"></i><i></i><i class="w60"></i><i class="g"></i></div></div>
       <div class="pvc pv-lp pv-lp2"><div class="pvbar"><i></i><i></i><i></i><span>/webinar</span></div><div class="pvl"><i class="h"></i><i></i><i class="g"></i></div></div>
       <div class="pvc pv-chip"><b>✓</b>3 pages live this week</div></div>

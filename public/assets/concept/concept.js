@@ -34,15 +34,15 @@
     grads.forEach(g => io.observe(g.cv));
   }
 
-  /* hero: "fractal glass" WebGL background (Norvel palette). ~3 KB of code instead of a video:
-     no download, sharp at any DPR, pauses off-screen / in background tabs. */
-  const GLASS = (() => {
-    const cv = $(".glcv"); if (!cv) return null;
+  /* "fractal glass" WebGL backgrounds (Norvel palette). ~4 KB of code instead of video:
+     no download, sharp at any DPR, paused off-screen. Each .glcv gets its own instance;
+     the parent's data-* picks palette (data-pal), structure (data-geo), readability mask (data-mk). */
+  const mkGlass = cv => {
     const gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
     if (!gl) { cv.parentNode.classList.add("noglass"); return null; }
     const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
     const FS = `precision highp float;
-uniform vec2 R;uniform float T,S,D,M,MODE;uniform vec3 CA,CB;
+uniform vec2 R,LC;uniform float T,S,D,M,MODE,GEO,MK,AMP,ANG;uniform vec3 CA,CB;
 const float TAU=6.2831853;
 vec3 h(float r,float g,float b){return vec3(r,g,b)/255.;}
 vec3 pal2(float s){s=fract(s);vec3 K=vec3(5.,8.,13.)/255.,W=vec3(1.);
@@ -59,17 +59,25 @@ vec3 pal(float s){if(MODE>.5)return pal2(s);s=fract(s);
  vec3 c=C[0];for(int i=0;i<13;i++){if(s>=P[i]&&s<=P[i+1])c=mix(C[i],C[i+1],(s-P[i])/(P[i+1]-P[i]));}return c;}
 float hash(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
- vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
- float st=S*D,idx=floor(px.x/st),f=(px.x-idx*st)/st;
- float U=(idx+.5+(f-.5)*.5)*st/R.x, V=(px.y-f*S*1.75*D)/R.y, A=R.x/R.y;
+ vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),q=px,cc=LC*R;
+ float cs=cos(ANG),sn=sin(ANG),aa=0.;
+ /* GEO 0: vertical reeds · 1: angled reeds · 2: concentric fluted lens around C */
+ if(GEO>1.5){vec2 d=px-cc;aa=atan(d.y,d.x);q=vec2(length(d),aa*R.y/TAU);}
+ else if(GEO>.5){vec2 d=px-R*.5;q=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y)+R*.5;}
+ float st=S*D,idx=floor(q.x/st),f=(q.x-idx*st)/st;
+ vec2 P=vec2((idx+.5+(f-.5)*.5)*st,q.y-f*S*1.75*D);
+ if(GEO>1.5){float a2=aa+(f-.5)*.16;P=cc+vec2(cos(a2),sin(a2))*P.x;}
+ else if(GEO>.5){vec2 d=P-R*.5;P=vec2(cs*d.x-sn*d.y,sn*d.x+cs*d.y)+R*.5;}
+ float U=P.x/R.x,V=P.y/R.y;
  float sh=.80+.32*pow(f,1.6)-.18*exp(-pow(f/.06,2.))+.10*exp(-pow((f-.93)/.04,2.));
  float p=TAU*T;
- float wu=U+.06*sin(1.8*V*TAU/2.+p)+.03*sin(5.1*U+3.2*V-2.*p);
- float wv=V+.04*cos(2.4*U*TAU/2.-p)+.02*sin(3.9*V-3.1*U+2.*p);
+ float wu=U+(.06*sin(1.8*V*TAU/2.+p)+.03*sin(5.1*U+3.2*V-2.*p))*AMP;
+ float wv=V+(.04*cos(2.4*U*TAU/2.-p)+.02*sin(3.9*V-3.1*U+2.*p))*AMP;
  float s=.62*wu-.52*wv+.09*sin(2.6*wv+1.7*wu+p)+.05*sin(p)+.62;
  vec2 uv=px/R;
  /* keep the copy readable: darker where the text sits (left on desktop, top on mobile) */
  float rd=M>.5?mix(MODE>.5?.26:.32,1.,smoothstep(.55,1.,uv.y)):(MODE>.5?mix(.16,1.,smoothstep(.3,.86,uv.x)):mix(.2,1.,smoothstep(.18,.72,uv.x)));
+ if(MK>.5){float e=length((uv-vec2(.5,.5))*(M>.5?vec2(.9,1.35):vec2(1.25,2.1)));rd=mix(.2,1.,smoothstep(.12,.66,e));}
  vec3 col=pal(s)*sh*rd;
  col+=(hash(px+fract(T*61.)*500.)-.5)*.05;
  gl_FragColor=vec4(col,1.);}`;
@@ -77,21 +85,37 @@ void main(){
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uD = U("D"), uM = U("M"), uMODE = U("MODE"), uCA = U("CA"), uCB = U("CB");
+    const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uD = U("D"), uM = U("M"), uMODE = U("MODE"), uCA = U("CA"), uCB = U("CB"),
+      uGEO = U("GEO"), uMK = U("MK"), uAMP = U("AMP"), uANG = U("ANG"), uC = U("LC");
     const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-    const palAttr = cv.parentNode.dataset.pal;
-    if (palAttr) { const [a, b] = palAttr.split(","); gl.uniform1f(uMODE, 1); gl.uniform3fv(uCA, hx(a)); gl.uniform3fv(uCB, hx(b)); } else gl.uniform1f(uMODE, 0);
-    let dpr = 1, vis = true;
+    const host = cv.parentNode, ds = host.dataset, geo = +ds.geo || 0, period = +ds.period || 12;
+    gl.uniform1f(uGEO, geo); gl.uniform1f(uMK, +ds.mk || 0); gl.uniform1f(uANG, +ds.ang || 0); gl.uniform2f(uC, .5, .5);
+    let ca = null, cb = null, ta = null, tb = null;
+    const setPal = str => { const [a, b] = str.split(","); ta = hx(a); tb = hx(b); if (!ca) { ca = ta.slice(); cb = tb.slice(); } };
+    if (ds.pal) { setPal(ds.pal); gl.uniform1f(uMODE, 1); } else gl.uniform1f(uMODE, 0);
+    /* interaction state: refraction surge (kick), lens centre following the pointer (ptr) */
+    let amp = 1, cx = .5, cy = .5, px = null, py = null, prevT = 0, dpr = 1, vis = true;
     const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); };
     size(); addEventListener("resize", size);
     if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { vis = en.isIntersecting; }).observe(cv);
-    cv.parentNode.classList.add("on");
+    host.classList.add("on");
+    host.glass = { setPal, kick: (k = 2.4) => { amp = k; }, ptr: (x, y) => { px = x; py = y; } };
     return (t, force) => {
       if (!vis && !force) return;
-      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (t / 12) % 1); gl.uniform1f(uS, innerWidth < 760 ? 30 : 44);
-      gl.uniform1f(uD, dpr); gl.uniform1f(uM, innerWidth < 760 ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const dt = force ? 1 : Math.min(.1, Math.max(0, t - prevT)); prevT = t;
+      const k = 1 - Math.exp(-dt * 3.2);
+      amp += (1 - amp) * (1 - Math.exp(-dt * 1.4));
+      if (ca) { for (let i = 0; i < 3; i++) { ca[i] += (ta[i] - ca[i]) * k; cb[i] += (tb[i] - cb[i]) * k; } gl.uniform3fv(uCA, ca); gl.uniform3fv(uCB, cb); }
+      if (geo > 1.5) {
+        const ix = px == null ? .5 + .2 * Math.sin(t * .23) : px, iy = px == null ? .5 + .16 * Math.cos(t * .19) : py;
+        const kk = 1 - Math.exp(-dt * 2.4); cx += (ix - cx) * kk; cy += (iy - cy) * kk; gl.uniform2f(uC, cx, cy);
+      }
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (t / period) % 1); gl.uniform1f(uS, (innerWidth < 760 ? 30 : 44) * (+ds.st || 1));
+      gl.uniform1f(uAMP, amp); gl.uniform1f(uD, dpr); gl.uniform1f(uM, innerWidth < 760 ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-  })();
+  };
+  const GLS = $$(".glcv").map(cv => { try { return mkGlass(cv); } catch (err) { console.error(err); cv.parentNode.classList.add("noglass"); return null; } }).filter(Boolean);
+  const GLASS = GLS.length ? (t, force) => GLS.forEach(g => g(t, force)) : null;
 
   const HERO = $("#site") ? (() => {
   /* hero UI (8 s loop) */
@@ -166,10 +190,44 @@ void main(){
   return bento;
   })() : null;
 
-  /* persona tabs (auto-advance until the user clicks) */
+  /* persona tabs (auto-advance until the user clicks): each persona re-tints the glass,
+     with a refraction surge on change, a sliding glass indicator and an autoplay progress bar */
   const tabs = $$(".ptab"), panes = $$(".ppane"); let tabI = 0, tabAuto = true, tabT = 0;
-  const setTab = i => { tabI = i; tabs.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); }); panes.forEach((p, j) => p.classList.toggle("on", j === i)); document.querySelectorAll(".pvset").forEach((v, j) => v.classList.toggle("on", j === i)); };
+  const pers = $(".persona"), pgl = pers && $(".pgbg", pers), ptabs = pers && $(".ptabs", pers);
+  const pals = pers && pers.dataset.pals ? pers.dataset.pals.split("|") : [];
+  const moveInd = () => { const b = tabs[tabI]; if (!b || !ptabs) return; ptabs.style.setProperty("--ix", b.offsetLeft + "px"); ptabs.style.setProperty("--iw", b.offsetWidth + "px"); };
+  const setTab = i => {
+    const changed = i !== tabI; tabI = i;
+    tabs.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
+    panes.forEach((p, j) => p.classList.toggle("on", j === i));
+    document.querySelectorAll(".pvset").forEach((v, j) => v.classList.toggle("on", j === i));
+    moveInd();
+    if (ptabs) { ptabs.classList.remove("run"); void ptabs.offsetWidth; if (tabAuto) ptabs.classList.add("run"); }
+    if (pgl && pgl.glass && pals[i]) { pgl.glass.setPal(pals[i]); if (changed) pgl.glass.kick(); }
+    if (pers) pers.dataset.p = i;
+  };
   tabs.forEach((b, i) => b.addEventListener("click", () => { tabAuto = false; setTab(i); }));
+  if (pers) {
+    setTab(0); addEventListener("resize", moveInd);
+    if (matchMedia("(hover:hover)").matches) {
+      pers.addEventListener("pointermove", ev => { const r = pers.getBoundingClientRect(); pers.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3)); pers.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
+      pers.addEventListener("pointerleave", () => { pers.style.setProperty("--mx", 0); pers.style.setProperty("--my", 0); });
+    }
+  }
+
+  /* CTA: the fluted lens follows the pointer, chips drift in parallax, magnetic primary button */
+  $$(".cta-glass").forEach(sec => {
+    const g = $(".ctag", sec), mag = $(".mag", sec);
+    if (!matchMedia("(hover:hover)").matches) return;
+    sec.addEventListener("pointermove", ev => {
+      const r = sec.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      if (g && g.glass) g.glass.ptr(x, y);
+      sec.style.setProperty("--mx", (x * 2 - 1).toFixed(3)); sec.style.setProperty("--my", (y * 2 - 1).toFixed(3));
+      if (mag) { const b = mag.getBoundingClientRect(), dx = ev.clientX - (b.left + b.width / 2), dy = ev.clientY - (b.top + b.height / 2), d = Math.hypot(dx, dy);
+        mag.style.translate = d < 160 ? `${(dx * .28).toFixed(1)}px ${(dy * .34).toFixed(1)}px` : "0 0"; }
+    });
+    sec.addEventListener("pointerleave", () => { if (g && g.glass) g.glass.ptr(null, null); sec.style.setProperty("--mx", 0); sec.style.setProperty("--my", 0); if (mag) mag.style.translate = "0 0"; });
+  });
 
   /* reveal + counters */
   const rv = $$("[data-rv]");

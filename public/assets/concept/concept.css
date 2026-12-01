@@ -884,3 +884,80 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 @media(max-width:760px){.cwall{grid-template-columns:1fr 1fr;gap:10px}.clogo{height:140px;padding:18px}.cname{font-size:20px}.chov{display:none}.cresgrid,.revgrid{grid-template-columns:1fr;gap:28px}}
 @media(prefers-reduced-motion:reduce){.csec .pbg{animation:none}}
 .phero-glass:has(+ .csec) .grad-ph.glass{clip-path:none}.phero-glass:has(+ .csec){background:#05080d;padding-bottom:70px}
+
+/* ===== Who we work with — dark angled-reed glass, per-persona tint ===== */
+.persona.pg2{position:relative;isolation:isolate;border:0;background:#05080d;color:#fff;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(5,8,13,.55);--mx:0;--my:0}
+.pg2 .pgbg{position:absolute;inset:0;z-index:-1}
+.pg2 .pgbg:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0 0,rgba(255,255,255,.07),transparent 50%),linear-gradient(180deg,rgba(5,8,13,.35),transparent 30%)}
+.pg2 .ptabs{position:relative;display:flex;gap:4px;margin:22px 22px 0;padding:6px;width:max-content;max-width:calc(100% - 44px);border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.pg2 .ptab{position:relative;z-index:1;flex:0 0 auto;padding:12px 22px;border:0;border-radius:999px;font-size:15px;color:rgba(255,255,255,.62);background:none;transition:color .35s}
+.pg2 .ptab:hover{color:#fff}
+.pg2 .ptab.on{color:#05080d;background:none;border:0}
+.pg2 .ptind{position:absolute;top:6px;bottom:6px;left:0;width:var(--iw,0);transform:translateX(var(--ix,0));border-radius:999px;background:linear-gradient(180deg,#fff,#e9eef5);box-shadow:0 8px 24px -8px rgba(0,0,0,.5),inset 0 -2px 0 rgba(5,8,13,.08);overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1)}
+.pg2 .ptind i{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:rgba(5,8,13,.12);transform-origin:left;transform:scaleX(0)}
+.pg2 .ptabs.run .ptind i{background:var(--pc,#c8f03c);filter:saturate(1.2) brightness(.8);animation:ptProg 5s linear forwards}
+@keyframes ptProg{to{transform:scaleX(1)}}
+.pg2[data-p="0"]{--pc:#8bbd1c}.pg2[data-p="1"]{--pc:#9b6bff}.pg2[data-p="2"]{--pc:#1fb88f}
+.pg2 .ppanes{min-height:440px}
+.pg2 .ppane{padding:44px 56px 56px;align-self:center}
+.pg2 .pnum{display:inline-block;margin-bottom:18px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+.pg2 .ppane h3{color:#fff;font-size:38px}
+.pg2 .ppane p{color:rgba(255,255,255,.74)}
+.pg2 .ppane .btn{background:#fff;color:#05080d}
+.pg2 .ppane.on h3,.pg2 .ppane.on p,.pg2 .ppane.on .btn,.pg2 .ppane.on .pnum{animation:pIn .7s cubic-bezier(.2,.8,.2,1) both}
+.pg2 .ppane.on .pnum{animation-delay:0s}.pg2 .ppane.on h3{animation-delay:.06s}.pg2 .ppane.on p{animation-delay:.14s}.pg2 .ppane.on .btn{animation-delay:.22s}
+@keyframes pIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.pg2 .pviz{clip-path:none;perspective:1100px}
+.pg2 .pvset{transform:rotateY(calc(var(--mx) * -7deg)) rotateX(calc(var(--my) * 6deg));transform-style:preserve-3d;transition:opacity .6s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pg2 .pvc{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -24px rgba(0,0,0,.6)}
+.pg2 .pvc:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.22),transparent 38%,transparent 70%,rgba(255,255,255,.08))}
+.pg2 .pv-lp,.pg2 .pv-site{translate:calc(var(--mx) * 14px) calc(var(--my) * 10px)}
+.pg2 .pv-lp2,.pg2 .pv-mark{translate:calc(var(--mx) * 26px) calc(var(--my) * 18px)}
+.pg2 .pv-chip{translate:calc(var(--mx) * 40px) calc(var(--my) * 28px)}
+.pg2 .pv-ds{translate:calc(var(--mx) * 18px) calc(var(--my) * 12px)}
+.pg2 .pvbar{border-color:rgba(255,255,255,.14)}
+.pg2 .pvbar i{background:rgba(255,255,255,.35)}
+.pg2 .pvbar span{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.pg2 .pvl i{background:rgba(255,255,255,.18)}
+.pg2 .pvl i.h{background:#fff}
+.pg2 .pv-chip{color:#fff;background:rgba(5,8,13,.45)}
+.pg2 .pvc small,.pg2 .ty span{color:rgba(255,255,255,.7)}
+.pg2 .ty b{color:#fff}
+@media(max-width:760px){
+ .persona.pg2{border-radius:24px;margin-left:-8px;margin-right:-8px}
+ .pg2 .ptabs{margin:14px 12px 0;max-width:calc(100% - 24px);width:auto;display:flex}
+ .pg2 .ptabs,.pg2 .ptind{border-radius:18px}
+ .pg2 .ptab{flex:1;padding:10px 6px 12px;font-size:12px;line-height:1.2;white-space:normal;border-radius:14px}
+ .pg2 .ppanes{min-height:0}
+ .pg2 .ppane{padding:26px 22px 6px}
+ .pg2 .ppane h3{font-size:26px}
+ .pg2 .pviz{height:300px;clip-path:none}
+}
+@media(prefers-reduced-motion:reduce){.pg2 .ppane.on *{animation:none!important}.pg2 .ptabs.run .ptind i{animation:none}}
+
+/* ===== CTA — fluted glass lens that follows the pointer ===== */
+.cta.cta-glass{padding:200px 0 170px;background:#fff;--mx:0;--my:0;isolation:isolate}
+.cta-glass .ctag{position:absolute;inset:0;z-index:-1;clip-path:polygon(0 16%,100% 0,100% 84%,0 100%)}
+.cta-glass .ctag:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 55% at 50% 50%,rgba(5,8,13,.25),transparent 70%)}
+.cta-glass h2.ctah{color:#fff;mix-blend-mode:normal;max-width:980px;text-wrap:balance}
+.ctah .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em;margin-bottom:-.08em}
+.ctah .w>span{display:inline-block;transform:translateY(105%) rotate(4deg);opacity:0;filter:blur(8px);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .9s;transition-delay:calc(var(--i) * 90ms)}
+.ctah.in .w>span{transform:none;opacity:1;filter:none}
+.ctah .w:last-child>span{background:linear-gradient(90deg,#c8f03c,#8fd3ff 60%,#c8f03c);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:ctaShine 6s linear infinite}
+@keyframes ctaShine{to{background-position:-200% 0}}
+.cta-glass p{color:rgba(255,255,255,.78)}
+.cta-glass .btn.mag{background:#c8f03c;color:#05080d;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 0 0 0 rgba(200,240,60,.5)}
+.cta-glass .btn.mag:hover{box-shadow:0 12px 40px -6px rgba(200,240,60,.55)}
+.cta-glass .btn.ghost{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ctachips{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ctachips .cc{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:500 13px Inter,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 40px -20px rgba(0,0,0,.6);animation:ccFloat 7s ease-in-out infinite}
+.ctachips .cc b{width:8px;height:8px;border-radius:50%;background:#c8f03c;box-shadow:0 0 0 4px rgba(200,240,60,.2);animation:ccPulse 2s ease-in-out infinite}
+.ctachips .c1{left:6%;top:62%;translate:calc(var(--mx) * -22px) calc(var(--my) * -14px)}
+.ctachips .c2{right:7%;top:21%;animation-delay:-2.3s;translate:calc(var(--mx) * -34px) calc(var(--my) * -20px)}
+.ctachips .c3{right:13%;bottom:24%;animation-delay:-4.6s;translate:calc(var(--mx) * -16px) calc(var(--my) * -26px)}
+.ctachips .cc{transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes ccFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ccPulse{50%{box-shadow:0 0 0 8px rgba(200,240,60,0)}}
+@media(max-width:1280px){.ctachips{display:none}}
+@media(max-width:760px){.cta-glass .ctas{justify-content:center;align-items:center}.cta.cta-glass{padding:150px 0 140px}.cta-glass .ctag{clip-path:polygon(0 8%,100% 0,100% 92%,0 100%)}}
+@media(prefers-reduced-motion:reduce){.ctah .w>span{transition:none;transform:none;opacity:1;filter:none}.ctachips .cc,.ctachips .cc b,.ctah .w:last-child>span{animation:none}}
