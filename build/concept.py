@@ -133,7 +133,7 @@ PCARDS = [
     ("pa", "Two weeks from brief to live. Not twelve.", "Speed",
      "A traditional agency spends the first month on kickoffs, decks and approvals. We go from brief to a live, production site in about two weeks, because the person designing is the person building."),
     ("pb", "One senior lead. Zero hand-offs.", "Team",
-     "Every hand-off between an account manager, a strategist, a designer and a developer loses context. At Norvel, the senior designer you meet is the one doing the work, from first sketch to launch, with specialists brought in only when the project needs them."),
+     "Every hand-off between an account manager, a strategist, a designer and a developer loses context. At Norvel, the senior designer you meet is the one doing the work, from first sketch to launch, backed by a core team of five developers and a designer."),
     ("pc", "More directions, explored before the kickoff call.", "AI-accelerated",
      "AI lets us prototype many directions in the time an agency books a kickoff. A senior designer reviews them and picks the one worth building. The judgment is never outsourced to a model."),
     ("pd", "Fewer status calls. More shipping.", "Process",

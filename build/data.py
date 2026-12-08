@@ -350,7 +350,7 @@ SERVICES_PAGE = {
     "engagements": [
         ("Project", "A defined scope with a clear timeline — a new identity, a website or a launch.", ["Fixed scope & timeline", "Weekly check-ins", "Full handover at launch"]),
         ("Retainer", "A set number of design and development hours every month, for teams that ship continuously.", ["Priority turnaround", "Monthly planning", "Pause or scale anytime"]),
-        ("Embedded partner", "A senior design partner on call, embedded in your workflow, with specialists added when needed.", ["One point of contact", "Works in your tools", "Strategy + execution"]),
+        ("Embedded partner", "A senior-led design and development team on call, embedded in your workflow.", ["One point of contact", "Works in your tools", "Strategy + execution"]),
     ],
 }
 
