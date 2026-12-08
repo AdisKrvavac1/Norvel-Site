@@ -1237,3 +1237,13 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
  .fv-widget .wg{width:112px;height:112px;border-radius:24px}
  .fv-a11y{gap:14px}.fv-a11y span{font-size:calc(var(--s) * 36px)}
 }
+/* mobile cover-flow card: stacked — name, category pill, text, button with even spacing */
+@media(max-width:760px){
+ .cfinfo{gap:16px;padding:20px}
+ .cfinfo>div{display:flex;flex-direction:column;gap:8px}
+ .cfinfo .tag{align-self:flex-start;line-height:1.2}
+ .cfinfo h3{margin:0;flex-direction:column;align-items:flex-start;gap:12px;font-size:24px}
+ .cfinfo h3 #cfn{order:-1}
+ .cfinfo .tag{font-size:14px;padding:6px 12px}
+ .cfinfo p{margin:0;font-size:15px}
+}
