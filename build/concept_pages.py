@@ -219,7 +219,7 @@ def page_about():
     story = "".join(f'<p data-rv>{e(x)}</p>' for x in A["story"])
     body = phero(A["eyebrow"], A["title"], A["lead"], right, pal="about") + f"""
 <section class="sec founder"><div class="wrap fgrid2">
-  <figure class="fphoto"><picture><source srcset="/assets/img/team/adis.webp" type="image/webp"><img src="/assets/img/team/adis.jpg" alt="Adis Krvavac, founder of Norvel" width="900" height="900" loading="lazy"></picture><figcaption>Adis Krvavac · Founder &amp; lead designer</figcaption></figure>
+  <figure class="fphoto"><picture><source srcset="/assets/img/team/adis.webp" type="image/webp"><img src="/assets/img/team/adis.jpg" alt="Adis Krvavac, founder of Norvel" width="960" height="1200" loading="lazy"></picture><figcaption>Adis Krvavac · Founder &amp; lead designer</figcaption></figure>
   <div data-rv>
     <h2>The people you’ll work with.</h2>
     <p class="flead">I’m Adis Krvavac, founder and lead designer at Norvel. I spent about five years at Mayven Studios designing and building for teams like a16z, Lightspeed Venture Partners and HP Workforce Experience.</p>

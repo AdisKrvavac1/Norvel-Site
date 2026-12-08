@@ -1293,7 +1293,7 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 .founder .ctas{margin-top:26px}
 @media(max-width:760px){.fgrid2{grid-template-columns:1fr;gap:28px}.fmono{max-width:180px}.fmono span{font-size:52px}.flead{font-size:18px}}
 /* About: founder portrait (B/W on dark) */
-.fphoto{margin:0;position:relative;border-radius:28px;overflow:hidden;background:#05080d;aspect-ratio:1}
+.fphoto{margin:0;position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:4/5}
 .fphoto img{display:block;width:100%;height:100%;object-fit:cover}
 .fphoto figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(5,8,13,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media(max-width:760px){.fphoto{max-width:320px}}
