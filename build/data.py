@@ -5,7 +5,7 @@ SITE = {
     "url": "https://norvelstudio.com",
     "email": "hello@norvelstudio.com",
     "tagline": "Design & technology studio",
-    "description": "Norvel is an AI-native design studio for web design, Webflow development and brand identity — senior design judgment, shipped at AI speed for US and European teams.",
+    "description": "Norvel is a senior-led design & technology studio for brand identity, web design, Webflow development, SaaS products and native Apple apps, using AI for speed and senior judgment for every decision. For US and European teams.",
     "socials": [("LinkedIn", "https://www.linkedin.com/company/norvel-studio"), ("Instagram", "https://www.instagram.com/norvelstudio/")],
 }
 
@@ -14,7 +14,7 @@ HERO = {
     "line1": "Senior design.",
     "line2": "Shipped at AI speed.",
     "sub": "We design and build brands and websites faster by combining senior creative judgment with AI-accelerated execution.",
-    "intro": "Norvel is an independent design & technology studio. One senior team, from first sketch to a live Webflow site — no hand-offs, no bloat.",
+    "intro": "Norvel is an independent design & technology studio. One senior lead, from first sketch to a live product. No hand-offs, no bloat.",
 }
 
 PROBLEM = {
@@ -24,7 +24,7 @@ PROBLEM = {
     "title_b": "done.",
     "lead": "Traditional agencies are slow, expensive and buried in process. That model doesn’t survive in a world where AI exists.",
     "rows": [
-        ("Months of meetings before a single pixel", "4", "Service pillars, one team"),
+        ("Months of meetings before a single pixel", "5", "Service pillars, one point of contact"),
         ("Layers of account managers between you and the work", "5+", "Years of senior experience"),
         ("Strategy, design and build split across vendors", "1", "Point of contact, end to end"),
     ],
@@ -37,9 +37,9 @@ MODEL = {
     "principles": [
         ("AI is the foundation, not a feature",
          "Every workflow, every decision and every layout is shaped by AI from the start — not patched on after the fact."),
-        ("Explore 10× the creative space",
+        ("Explore more of the creative space",
          "We prototype, test and iterate on more directions in a day than a traditional agency covers in a sprint."),
-        ("Senior designers stay in the loop",
+        ("A senior designer stays in the loop",
          "AI generates. People direct, review and own. The judgment that matters is never outsourced to a model."),
         ("Built for what’s next",
          "We don’t just use today’s tools — we keep evolving the process as the technology moves. The studio gets better every week."),
@@ -63,7 +63,7 @@ SERVICES = {
          "Custom SaaS products and web platforms — scoped as an MVP, designed with care and shipped to production. We also build and run our own products.",
          ["Product strategy & MVP scope", "Product & dashboard UI design", "Full-stack web apps, portals & custom CMS", "Hosting, maintenance & iteration"]),
         ("Apple Platform Apps",
-         "Native apps for iPhone, iPad, Mac, Apple Watch and Vision Pro — designed to Apple’s standards, built in Swift and shipped to the App Store.",
+         "Native apps for iPhone, iPad, Mac, Apple Watch and Vision Pro, designed to Apple’s standards, built in Swift and taken through App Store review.",
          ["Native iOS & iPadOS apps", "macOS, watchOS & visionOS", "SwiftUI design systems & widgets", "App Store launch & updates"]),
     ],
 }
@@ -89,8 +89,8 @@ PERSONAS = {
         ("I’m a marketing team", "The design & web team your marketing team doesn’t have.",
          "Landing pages, campaigns and site updates shipped in days, not quarters — without waiting on a dev backlog."),
         ("I’m a founder", "From idea to a brand and site that look funded.",
-         "Positioning, identity and a launch-ready Webflow site, built by one senior team that moves at startup speed."),
-        ("I’m a growing company", "A fractional creative team, on call.",
+         "Positioning, identity and a launch-ready Webflow site, built by a senior designer who moves at startup speed."),
+        ("I’m a growing company", "A senior creative partner, on call.",
          "Rebrands, design systems and ongoing web work with a dedicated partner who already knows your brand."),
     ],
 }
@@ -109,7 +109,7 @@ FAQS = {
         ("Do you only build in Webflow?",
          "Webflow is our default because it gives your team full control after launch. For special cases we also deliver custom-coded static sites."),
         ("Can you handle both branding and the website?",
-         "Yes — that’s the point. Brand, web design, Webflow development, SaaS products and native Apple apps are five equal pillars, handled by one team so nothing gets lost in hand-offs."),
+         "Yes — that’s the point. Brand, web design, Webflow development, SaaS products and native Apple apps are five equal pillars, led by one senior designer so nothing gets lost in hand-offs."),
         ("Where are you based?",
          "We’re a remote-first studio working with clients in the US and Europe, across time zones."),
     ],
@@ -117,7 +117,7 @@ FAQS = {
 
 CTA = {
     "title": "Let’s build what’s next",
-    "copy": "Whether you need a new identity, a full website or a Webflow team on call — tell us what you’re working on and we’ll come back with a plan.",
+    "copy": "A new identity, a website, a product or an Apple app: tell us what you’re working on and we’ll come back with a plan within one business day.",
     "button": "Start a project",
 }
 
@@ -326,7 +326,7 @@ PROJECTS = [
 ABOUT_PAGE = {
     "eyebrow": "About Norvel",
     "title": "A studio built for how work gets done now",
-    "lead": "Norvel is an independent design & technology studio. We bring brand, web design and Webflow development under one senior team — and run the whole process on AI, so you get more thinking, faster, without losing the craft.",
+    "lead": "Norvel is an independent design & technology studio. We bring brand, web design, Webflow development, SaaS products and native Apple apps under one senior lead — and run the whole process on AI, so you get more thinking, faster, without losing the craft.",
     "story_title": "Why Norvel exists",
     "story": [
         "Great brands and websites still need taste, judgment and care. What they no longer need is months of meetings, layers of account managers and three vendors who never talk to each other.",
@@ -337,20 +337,20 @@ ABOUT_PAGE = {
         ("Discover", "We learn your business, your audience and what success looks like — usually in a single focused workshop."),
         ("Explore", "AI-assisted research and rapid exploration put many directions on the table in days, not weeks."),
         ("Design", "A senior designer takes the strongest direction and turns it into a precise, considered system."),
-        ("Build", "We build in Webflow with clean structure, motion and a CMS your team can actually use."),
+        ("Build", "We build in the right stack for the job: Webflow for marketing sites, full-stack for products, Swift for Apple apps."),
         ("Launch & grow", "We ship, measure and keep improving — as a one-off project or an ongoing partner."),
     ],
 }
 
 SERVICES_PAGE = {
     "eyebrow": "Services",
-    "title": "Five pillars, one team",
+    "title": "Five pillars, one point of contact",
     "lead": "Brand, web design, Webflow development, SaaS products and native Apple apps are equal parts of what we do. Take one, or let us handle everything end to end.",
     "engage_title": "Ways to work with us",
     "engagements": [
         ("Project", "A defined scope with a clear timeline — a new identity, a website or a launch.", ["Fixed scope & timeline", "Weekly check-ins", "Full handover at launch"]),
         ("Retainer", "A set number of design and development hours every month, for teams that ship continuously.", ["Priority turnaround", "Monthly planning", "Pause or scale anytime"]),
-        ("Fractional team", "A senior creative and Webflow team on call, embedded in your workflow.", ["Dedicated lead", "Works in your tools", "Strategy + execution"]),
+        ("Embedded partner", "A senior design partner on call, embedded in your workflow, with specialists added when needed.", ["One point of contact", "Works in your tools", "Strategy + execution"]),
     ],
 }
 
@@ -373,7 +373,7 @@ CONTACT_PAGE = {
     # Paste a Formspree / Web3Forms endpoint here to receive submissions directly.
     # Left empty, the form opens the visitor's email app with everything pre-filled.
     "form_endpoint": "",
-    "services": ["Brand & Identity", "Web Design", "Webflow Development", "Not sure yet"],
+    "services": ["Brand & Identity", "Web Design", "Webflow Development", "SaaS Products", "Apple Platform Apps", "Not sure yet"],
     "budgets": ["Under $5k", "$5k – $15k", "$15k – $40k", "$40k+"],
     "details": [("Email", "hello@norvelstudio.com"), ("Response time", "Within one business day"), ("Location", "Remote-first · US & Europe")],
 }
@@ -386,7 +386,7 @@ SERVICE_PAGES = [
         "title": "Native apps for every Apple device",
         "seo_title": "iOS & macOS App Development — Native Apps for iPhone, iPad, Mac & Apple Watch | Norvel",
         "description": "Norvel designs and builds native Apple apps in Swift and SwiftUI — iPhone, iPad, Mac, Apple Watch and Vision Pro — from first prototype to App Store launch.",
-        "lead": "iPhone, iPad, Mac, Apple Watch and Vision Pro. One senior team designs and builds your app natively in Swift — and ships it to the App Store.",
+        "lead": "iPhone, iPad, Mac, Apple Watch and Vision Pro. A senior designer leads your app from first prototype to App Store review, built natively in Swift.",
         "intro": "People expect apps on Apple devices to feel like they belong there: instant, fluid, private and accessible. We design to Apple’s Human Interface Guidelines with your brand on top, build natively in Swift and SwiftUI so one codebase can reach every screen, and take care of TestFlight, review and launch.",
         "cover": "mtto-platform",
         "deliverables": [
@@ -406,7 +406,7 @@ SERVICE_PAGES = [
         "work": [],
         "faqs": [
             ("Do you build native or cross-platform apps?", "Native first. We build in Swift and SwiftUI, which gives the best performance, the newest Apple features on release day and a single codebase across iPhone, iPad, Mac, Apple Watch and Vision Pro."),
-            ("Which Apple devices can you support?", "iPhone, iPad, Mac, Apple Watch, Apple TV and Apple Vision Pro. We help you decide which devices belong in the first release and which can follow."),
+            ("Which Apple devices can you support?", "iPhone, iPad, Mac, Apple Watch and Apple Vision Pro. We help you decide which devices belong in the first release and which can follow."),
             ("Do you handle App Store submission?", "Yes. We prepare the App Store listing, privacy details and screenshots, run TestFlight betas and take the app through review."),
             ("Can you design the app if we already have developers?", "Yes. We can deliver the design and a SwiftUI component system for your team, or design and build the whole app."),
             ("How long does a first version take?", "It depends on scope. We start by cutting the idea down to a focused first release, then give you a timeline before development starts."),
@@ -499,7 +499,7 @@ SERVICE_PAGES = [
         ],
         "work": ["hp-workforce-experience", "lightspeed", "lagunitas"],
         "faqs": [
-            ("How long does a website design project take?", "A focused marketing site usually takes 4–8 weeks from kickoff to final designs, depending on the number of templates and review cycles."),
+            ("How long does a website design project take?", "A focused marketing site goes from brief to live in about two weeks. Larger sites ship in stages, with the first pages live in two weeks."),
             ("Do you also write the copy?", "We shape the messaging and page structure with you and write UX copy; for long-form copy we work with your team or a copywriter."),
             ("Can you redesign our site without hurting SEO?", "Yes. We keep URL structures where possible, plan redirects where not, and carry over metadata and structured data."),
             ("Do you design only for Webflow?", "No — our designs work on any platform. Webflow is simply our default when we build the site too."),
@@ -533,7 +533,7 @@ SERVICE_PAGES = [
             ("How many logo concepts will we see?", "We explore widely internally, then present two to three strong directions with rationale, applied to real touchpoints."),
             ("Can you refresh our existing brand instead of starting over?", "Yes. Often an evolution — sharper type, a clearer system, better guidelines — is the right move."),
             ("What files do we receive?", "Logo files in all formats (SVG, PNG, PDF), colour and type specs, guidelines, and editable templates."),
-            ("Can you design the website as well?", "Yes — brand, web design and Webflow development are handled by one team, so the identity carries straight into the site."),
+            ("Can you design the website as well?", "Yes. Brand, web design and Webflow development are handled by the same senior lead, so the identity carries straight into the site."),
         ],
     },
 ]
@@ -573,9 +573,9 @@ POSTS = [
             ("h2", "What a senior-led, AI-native studio does differently"),
             ("p", "We use AI where it is strongest and people where they are irreplaceable:"),
             ("ul", [
-                "**AI explores, seniors decide.** We generate ten directions in the time a traditional agency books a kickoff — then a senior designer picks, combines and refines the one worth building.",
-                "**AI accelerates the build, seniors own the system.** Code, content and components are produced faster, but structured, reviewed and documented by the people who will maintain them.",
-                "**One team, end to end.** The person you brief is the person designing and shipping. No account managers, no hand-offs, no context lost between tools.",
+                "**AI explores, a senior designer decides.** We generate many directions in the time a traditional agency books a kickoff — then a senior designer picks, combines and refines the one worth building.",
+                "**AI accelerates the build, a senior owns the system.** Code, content and components are produced faster, but structured, reviewed and documented by the people who will maintain them.",
+                "**One lead, end to end.** The person you brief is the person designing and shipping. No account managers, no hand-offs, no context lost between tools.",
                 "**Real QA.** Accessibility, Core Web Vitals, SEO and cross-device testing are done by people who know what “done” looks like.",
             ]),
             ("h2", "Speed is no longer the difference"),

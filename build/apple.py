@@ -69,7 +69,6 @@ PLATFORMS = [
     ("Mac", "macOS", '<rect x="3" y="4" width="18" height="12" rx="1.4"/><path d="M1.5 19.5h21"/>'),
     ("Apple Watch", "watchOS", '<rect x="6" y="6" width="12" height="12" rx="3.4"/><path d="M8.5 6V2.5h7V6M8.5 18v3.5h7V18"/>'),
     ("Vision Pro", "visionOS", '<path d="M3 9.5C3 7.5 5 6 7 6h10c2 0 4 1.5 4 3.5v2c0 2.6-2 4.5-4.4 4.5-1.6 0-2.6-1-3.3-2.2-.6-1-1.9-1-2.6 0C10 15 9 16 7.4 16 5 16 3 14.1 3 11.5z"/>'),
-    ("Apple TV", "tvOS", '<rect x="2.5" y="4" width="19" height="12" rx="1.4"/><path d="M8 20h8M12 16v4"/>'),
 ]
 
 FEATURES = [
@@ -79,7 +78,7 @@ FEATURES = [
     ("", "Private by design", "On-device intelligence with Core ML and Apple’s privacy frameworks — data stays with the user.", "lock"),
     ("", "Payments that convert", "StoreKit subscriptions, Apple Pay and Sign in with Apple — set up properly from day one.", "pay"),
     ("", "Launch-ready", "TestFlight betas, App Store screenshots, privacy labels and review — handled for you.", "store"),
-    ("lg", "Accessible to everyone", "VoiceOver, Dynamic Type, Reduce Motion and full keyboard support, tested on real devices before launch.", "a11y"),
+    ("lg", "Accessible to everyone", "VoiceOver, Dynamic Type, Reduce Motion and full keyboard support, tested on real devices before release.", "a11y"),
 ]
 
 SPECS = [
@@ -123,13 +122,13 @@ def page(sp, steps, faq_section, glass_bg, ARROW, CHECK):
     <div class="aey">{MARK}<span>{e(sp['pillar'])}</span></div>
     <h1 class="ah1">Native apps for<br><span class="agr">every Apple device.</span></h1>
     <p class="alead" data-rv>{e(sp['lead'])}</p>
-    <div class="actas" data-rv><a class="btn" href="/contact/">Start an app project {ARROW}</a><a class="alink" href="#how">See how we build ›</a></div>
+    <div class="actas" data-rv><a class="btn" href="/contact/?s=apple-apps">Start an app project {ARROW}</a><a class="alink" href="#how">See how we build ›</a></div>
   </div>
   <div class="ahero-dev">{devices("adev-hero")}</div>
 </section>
 
 <section class="asec aplats"><div class="wrap">
-  <p class="akick" data-rv>One team. One codebase. <span>Every screen your customers own.</span></p>
+  <p class="akick" data-rv>One lead. One codebase. <span>Every screen your customers own.</span></p>
   <div class="aplatgrid">{plat}</div>
 </div></section>
 
@@ -148,7 +147,7 @@ def page(sp, steps, faq_section, glass_bg, ARROW, CHECK):
 </div></section>
 
 <section class="asec" id="how"><div class="wrap">
-  <div class="ahead ahead-c" data-rv><h2>Tech specs.</h2><p>The stack we build with — chosen per project, always native.</p></div>
+  <div class="ahead ahead-c" data-rv><h2>What we build with.</h2><p>The stack is chosen per project and is always native.</p></div>
   <dl class="aspecs" data-rv>{specs}</dl>
 </div></section>
 

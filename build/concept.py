@@ -88,13 +88,13 @@ def services_bento():
   <div class="b c3" data-rv><h3>{e(b_t)}</h3><p>{e(b_d)}</p><div class="viz"><div class="marks" id="marks"></div></div></div>
   <div class="b c3" data-rv><h3>{e(w_t)}</h3><p>{e(w_d)}</p><div class="viz"><div class="frames" id="frames"></div></div></div>
   <div class="b c3" data-rv><h3>{e(d_t)}</h3><p>{e(d_d)}</p><div class="viz"><div class="dev"><div class="code" id="code"></div><div class="prev"><div class="mini"><i class="h"></i><i></i><i style="width:60%"></i><i class="g"></i></div><span class="pub" id="pub">Published</span></div></div></div></div>
-  <div class="b c4" data-rv><h3>AI explores. Seniors decide.</h3><p>Ten directions in the time an agency books a kickoff — then one senior call.</p><div class="viz vizai"><div class="pgr pgr-c"></div><div class="sc" data-w="470" data-h="230">
+  <div class="b c4" data-rv><h3>AI explores. A senior designer decides.</h3><p>Many directions in the time an agency books a kickoff, then one senior call.</p><div class="viz vizai"><div class="pgr pgr-c"></div><div class="sc" data-w="470" data-h="230">
     <div class="mk aip"><strong class="h6">Brief</strong><p class="aitype" id="aitype"></p><div class="aibar"><i id="aibar"></i></div><small id="aistat">Waiting for brief…</small></div>
     <div class="aig" id="aig"></div>
     <div class="aicur" id="aicur"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.6L6.4 16z" fill="#0b0e13" stroke="#fff" stroke-width="1.2"/></svg><em>Senior designer</em></div>
     <div class="mk aiok" id="aiok"><b>✓</b>Direction 07 · approved</div>
   </div></div></div>
-  <div class="b c4" data-rv><h3>{e(s_t)}</h3><p>Custom platforms for clients — now building one for MTTO — and our own SaaS: Finovo, InvoicePro, NoWay!</p><div class="viz"><div class="dash"><div class="chart"><small>Finovo · revenue</small><b id="rev">€48,210</b><svg id="ch" viewBox="0 0 260 110" preserveAspectRatio="none"></svg></div><div class="inv"><small>InvoicePro · latest</small><div id="rows"></div></div></div></div></div>
+  <div class="b c4" data-rv><h3>{e(s_t)}</h3><p>Custom platforms and product MVPs, designed, built and shipped. Now building a digital platform for a government client.</p><div class="viz"><div class="dash"><div class="chart"><small>Revenue · sample data</small><b id="rev">€48,210</b><svg id="ch" viewBox="0 0 260 110" preserveAspectRatio="none"></svg></div><div class="inv"><small>Invoices · latest</small><div id="rows"></div></div></div></div></div>
   {AP.bento_card(a_t, a_d, ARROW)}'''
 
 
@@ -131,15 +131,15 @@ PLUS = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path
 
 PCARDS = [
     ("pa", "Two weeks from brief to live. Not twelve.", "Speed",
-     "A traditional agency spends the first month on kickoffs, decks and approvals. We go from brief to a live, production Webflow site in about two weeks — because the people designing are the people building."),
-    ("pb", "One senior team. Zero hand-offs.", "Team",
-     "Every hand-off between an account manager, a strategist, a designer and a developer loses context. At Norvel, the senior team you meet is the team doing the work, from first sketch to launch."),
-    ("pc", "10× the directions, explored before the kickoff call.", "AI-native",
-     "AI lets us prototype ten directions in the time an agency books a kickoff. Senior designers review them and pick the one worth building — the judgment is never outsourced to a model."),
+     "A traditional agency spends the first month on kickoffs, decks and approvals. We go from brief to a live, production site in about two weeks, because the person designing is the person building."),
+    ("pb", "One senior lead. Zero hand-offs.", "Team",
+     "Every hand-off between an account manager, a strategist, a designer and a developer loses context. At Norvel, the senior designer you meet is the one doing the work, from first sketch to launch, with specialists brought in only when the project needs them."),
+    ("pc", "More directions, explored before the kickoff call.", "AI-accelerated",
+     "AI lets us prototype many directions in the time an agency books a kickoff. A senior designer reviews them and picks the one worth building. The judgment is never outsourced to a model."),
     ("pd", "Fewer status calls. More shipping.", "Process",
      "Status meetings don’t move a project. We replace them with short weekly reviews of real, working pages you can click through."),
     ("pe", "Your idea, intact.", "Quality",
-     "Ideas get diluted when they pass through six people. With one team end to end, what you approve on day one is what goes live."),
+     "Ideas get diluted when they pass through six people. With one lead end to end, what you approve on day one is what goes live."),
 ]
 
 SCENES = {
@@ -152,7 +152,7 @@ SCENES = {
     <div class="toast" id="toast"><b>✓</b>Live · week 2</div></div></div>
 </div>""",
     "pb": """<div class="sc" data-w="360" data-h="440">
-  <div class="mk team"><strong class="h6">Your project team</strong><div id="troles"></div><div class="trow tnew" id="tnew"><span class="av lime">N</span><div><b>Norvel senior team</b><small>Strategy · design · build</small></div><em class="dl">Direct line</em></div></div>
+  <div class="mk team"><strong class="h6">Your project team</strong><div id="troles"></div><div class="trow tnew" id="tnew"><span class="av lime">N</span><div><b>Norvel senior lead</b><small>Strategy · design · build</small></div><em class="dl">Direct line</em></div></div>
   <div class="mk hand"><strong class="h6">Hand-offs per project</strong>
     <div class="hb"><span>Agency</span><div class="ht"><i id="hba"></i></div><b id="hna">0</b></div>
     <div class="hb"><span>Norvel</span><div class="ht"><i id="hbn" class="lime"></i></div><b>0</b></div></div>
@@ -161,19 +161,19 @@ SCENES = {
   <div class="iso" id="iso">""" + "".join(f'<i style="--c:{c}"></i>' for c in ["#c9b6ff", "#7fd4ff", "#6ef2c9", "#ffc061", "#7fd4ff", "#c9b6ff", "#c8f03c", "#6ef2c9", "#ffc061", "#c9b6ff", "#7fd4ff", "#6ef2c9"]) + """</div>
   <span class="isob" id="isob">Direction 07 · picked</span>
 </div>
-<div class="pbig"><b id="pcN">0×</b><small>directions before kickoff</small></div>""",
+""",
     "pd": """<div class="sc" data-w="360" data-h="300">
   <div class="mstack" id="mstack"><div class="mev"><i></i>Status call · Mon 9:00</div><div class="mev"><i></i>Weekly sync · Wed 11:00</div><div class="mev"><i></i>Status call · Thu 15:00</div>
     <div class="mship" id="mship"><b>✓</b><div>Homepage v2 is live<small>Shipped to production · Fri</small></div></div></div>
 </div>
-<div class="pbig"><b id="pdN">3</b><small>status calls this week</small></div>""",
+""",
     "pe": """<div class="sc" data-w="360" data-h="300">
   <span class="olbl" id="olA">6 hand-offs</span>
   <div class="shards" id="shards"><i class="sh sh1"></i><i class="sh sh2"></i><i class="sh sh3"></i><i class="sh sh4"></i><i class="sh sh5"></i></div>
   <span class="olbl lime" id="olB">1 team</span>
   <div class="orb" id="orb"></div>
 </div>
-<div class="pbig"><b id="peN">0%</b><small>of the idea makes it to launch</small></div>""",
+""",
 }
 
 
@@ -199,9 +199,9 @@ NAVL = [("Work", "/projects/", "projects"), ("Services", "/services/", "services
 def cta():
     words = "".join(f'<span class="w"><span style="--i:{i}">{e(w)}</span></span> ' for i, w in enumerate(CTA["title"].split()))
     return f"""<section class="cta cta-glass"><div class="glass ctag" data-pal="#c8f03c,#5b8cff" data-geo="1" data-ang="0.52" data-mk="1" data-st="1.1" data-period="16" aria-hidden="true"><canvas class="glcv"></canvas></div>
-  <div class="ctachips" aria-hidden="true"><span class="cc c1"><b></b>Open for new projects</span><span class="cc c2">Senior-led · AI-accelerated</span><span class="cc c3">Reply within 1 business day</span></div>
   <div class="wrap ctain"><h2 class="ctah" data-rv>{words.strip()}</h2><p>{e(CTA["copy"])}</p>
-  <div class="ctas"><a class="btn ctabtn" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="mailto:{SITE["email"]}">{SITE["email"]}</a></div></div>
+  <div class="ctas"><a class="btn ctabtn" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="mailto:{SITE["email"]}">{SITE["email"]}</a></div>
+  <p class="ctanote">Reply within one business day, from the person who will do the work.</p></div>
 </section>"""
 
 
@@ -257,7 +257,6 @@ def home():
   <div class="grad glass" aria-hidden="true"><canvas class="glcv"></canvas></div>
   <div class="wrap hgrid">
     <div class="hcopy">
-      <a class="chip" href="/services/"><b>New</b>AI-native design sprints — live in 2 weeks {ARROW}</a>
       <h1>{e(HERO["line1"])}<br>{e(HERO["line2"])}</h1>
       <p class="lead">{e(HERO["sub"])}</p>
       <div class="ctas"><a class="btn" href="/contact/">{e(CTA["button"])} {ARROW}</a><a class="btn ghost" href="/projects/">See our work ›</a></div>
@@ -268,7 +267,7 @@ def home():
           <div class="cursor" id="cur"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.6L6.4 16z" fill="#0b0e13" stroke="#fff" stroke-width="1.2"/></svg><em>Senior designer</em></div></div></div>
       <div class="card deploy" id="dep"><strong class="h6">Publishing to Webflow</strong><p>Week 2 · production</p><div class="prog"><i id="pg"></i></div><span class="ok"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4" fill="none" stroke="#0b0e13" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       <div class="card lh"><strong class="h6">Lighthouse</strong><p>Performance · A11y · SEO · Best practices</p><div class="rings" id="rings"></div></div>
-      <div class="card ai"><strong class="h6">AI explored 12 directions</strong><p>Senior team picked one</p><div class="thumbs" id="th"></div></div>
+      <div class="card ai"><strong class="h6">AI explored 12 directions</strong><p>Senior designer picked one</p><div class="thumbs" id="th"></div></div>
     </div>
   </div>
   <div class="wrap logos logos-mq" aria-label="Selected clients"><span>Trusted by teams at</span>
@@ -289,15 +288,11 @@ def home():
 
 <section class="sec" id="services"><div class="wrap">
   <div class="eyebrow">{e(SERVICES["eyebrow"])}</div>
-  <h2>One senior team. Everything a modern brand needs.</h2>
-  <p class="sub">Brand, website, build and product under one roof — with AI doing the heavy lifting and seniors making every call that matters.</p>
+  <h2>One senior lead. Everything a modern brand needs.</h2>
+  <p class="sub">Brand, website, build and product under one roof — with AI doing the heavy lifting and a senior designer making every call that matters.</p>
   <div class="bento" id="products">{services_bento()}</div>
 </div></section>
 
-<section class="sec dark" id="model"><div class="wrap">
-  <div class="head2"><div><div class="eyebrow lime">{e(MODEL["eyebrow"])}</div><h2>{e(MODEL["title"])}</h2></div><p class="sub">{e(MODEL["lead"])}</p></div>
-  <div class="mgrid">{model_cards()}</div>
-</div></section>
 
 <section class="sec" id="who"><div class="wrap">
   <div class="head2"><div><div class="eyebrow">{e(PERSONAS["eyebrow"])}</div><h2>{e(PERSONAS["title"])}</h2></div><p class="sub">{e(PERSONAS["lead"])}</p></div>
@@ -318,14 +313,10 @@ def home():
 <section class="sec stats-sec"><div class="wrap"><div class="stats">
   <div data-rv><b data-count="{len(PROJECTS)}">{len(PROJECTS)}</b><span>flagship case studies</span></div>
   <div data-rv><b data-count="2" data-suffix=" wks">2 wks</b><span>to first live release</span></div>
-  <div data-rv><b data-count="10" data-suffix="×">10×</b><span>directions explored</span></div>
-  <div data-rv><b data-count="1">1</b><span>senior team, end to end</span></div>
+  <div data-rv><b data-count="{len(SERVICES["items"])}">{len(SERVICES["items"])}</b><span>service pillars</span></div>
+  <div data-rv><b data-count="1">1</b><span>point of contact, end to end</span></div>
 </div></div></section>
 
-<section class="sec" id="faq"><div class="wrap fgrid">
-  <div><div class="eyebrow">{e(FAQS["eyebrow"])}</div><h2>{e(FAQS["title"])}</h2><p class="sub">{e(FAQS["aside"])}</p></div>
-  <div class="faqs">{faqs()}</div>
-</div></section>
 
 """
     return body
