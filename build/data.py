@@ -62,6 +62,9 @@ SERVICES = {
         ("SaaS Products",
          "Custom SaaS products and web platforms — scoped as an MVP, designed with care and shipped to production. We also build and run our own products.",
          ["Product strategy & MVP scope", "Product & dashboard UI design", "Full-stack web apps, portals & custom CMS", "Hosting, maintenance & iteration"]),
+        ("Apple Platform Apps",
+         "Native apps for iPhone, iPad, Mac, Apple Watch and Vision Pro — designed to Apple’s standards, built in Swift and shipped to the App Store.",
+         ["Native iOS & iPadOS apps", "macOS, watchOS & visionOS", "SwiftUI design systems & widgets", "App Store launch & updates"]),
     ],
 }
 
@@ -106,7 +109,7 @@ FAQS = {
         ("Do you only build in Webflow?",
          "Webflow is our default because it gives your team full control after launch. For special cases we also deliver custom-coded static sites."),
         ("Can you handle both branding and the website?",
-         "Yes — that’s the point. Brand, web design, Webflow development and SaaS products are four equal pillars, handled by one team so nothing gets lost in hand-offs."),
+         "Yes — that’s the point. Brand, web design, Webflow development, SaaS products and native Apple apps are five equal pillars, handled by one team so nothing gets lost in hand-offs."),
         ("Where are you based?",
          "We’re a remote-first studio working with clients in the US and Europe, across time zones."),
     ],
@@ -341,8 +344,8 @@ ABOUT_PAGE = {
 
 SERVICES_PAGE = {
     "eyebrow": "Services",
-    "title": "Four pillars, one team",
-    "lead": "Brand, web design, Webflow development and SaaS products are equal parts of what we do. Take one, or let us handle everything end to end.",
+    "title": "Five pillars, one team",
+    "lead": "Brand, web design, Webflow development, SaaS products and native Apple apps are equal parts of what we do. Take one, or let us handle everything end to end.",
     "engage_title": "Ways to work with us",
     "engagements": [
         ("Project", "A defined scope with a clear timeline — a new identity, a website or a launch.", ["Fixed scope & timeline", "Weekly check-ins", "Full handover at launch"]),
@@ -377,6 +380,38 @@ CONTACT_PAGE = {
 
 # ---------------------------------------------------------------- service landing pages
 SERVICE_PAGES = [
+    {
+        "slug": "apple-apps",
+        "pillar": "Apple Platform Apps",
+        "title": "Native apps for every Apple device",
+        "seo_title": "iOS & macOS App Development — Native Apps for iPhone, iPad, Mac & Apple Watch | Norvel",
+        "description": "Norvel designs and builds native Apple apps in Swift and SwiftUI — iPhone, iPad, Mac, Apple Watch and Vision Pro — from first prototype to App Store launch.",
+        "lead": "iPhone, iPad, Mac, Apple Watch and Vision Pro. One senior team designs and builds your app natively in Swift — and ships it to the App Store.",
+        "intro": "People expect apps on Apple devices to feel like they belong there: instant, fluid, private and accessible. We design to Apple’s Human Interface Guidelines with your brand on top, build natively in Swift and SwiftUI so one codebase can reach every screen, and take care of TestFlight, review and launch.",
+        "cover": "mtto-platform",
+        "deliverables": [
+            ("Product & UX", "Flows and prototypes for each device, so the app feels native on iPhone, iPad, Mac and wrist."),
+            ("Native UI in SwiftUI", "A SwiftUI component system in your brand — with Dynamic Type, Dark Mode and VoiceOver built in."),
+            ("Swift engineering", "Clean, tested Swift with SwiftData, CloudKit sync, notifications and the APIs your app needs."),
+            ("Widgets & extensions", "Home Screen and Lock Screen widgets, Live Activities, watch complications and App Intents."),
+            ("Payments & accounts", "StoreKit subscriptions, Apple Pay and Sign in with Apple, set up properly from day one."),
+            ("Launch & care", "TestFlight betas, App Store listing and review, then updates for every new OS release."),
+        ],
+        "process": [
+            ("Discover", "Define the users, the core job of the app and which Apple devices matter for version 1."),
+            ("Prototype", "Clickable prototypes on real devices — tested early, before engineering starts."),
+            ("Build", "Native Swift development in short cycles, with TestFlight builds every week."),
+            ("Launch & grow", "App Store submission, launch support and a roadmap of updates."),
+        ],
+        "work": [],
+        "faqs": [
+            ("Do you build native or cross-platform apps?", "Native first. We build in Swift and SwiftUI, which gives the best performance, the newest Apple features on release day and a single codebase across iPhone, iPad, Mac, Apple Watch and Vision Pro."),
+            ("Which Apple devices can you support?", "iPhone, iPad, Mac, Apple Watch, Apple TV and Apple Vision Pro. We help you decide which devices belong in the first release and which can follow."),
+            ("Do you handle App Store submission?", "Yes. We prepare the App Store listing, privacy details and screenshots, run TestFlight betas and take the app through review."),
+            ("Can you design the app if we already have developers?", "Yes. We can deliver the design and a SwiftUI component system for your team, or design and build the whole app."),
+            ("How long does a first version take?", "It depends on scope. We start by cutting the idea down to a focused first release, then give you a timeline before development starts."),
+        ],
+    },
     {
         "slug": "saas-products",
         "pillar": "SaaS Products",
