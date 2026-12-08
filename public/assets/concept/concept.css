@@ -1218,11 +1218,22 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 .fv-store .aico{width:52px;height:52px;border-radius:13px;font-size:1px}.fv-store .aico .amark{width:26px}
 .fv-store b{display:block;font-size:16px}.fv-store small{display:block;font-size:12px;color:#86868b}
 .fv-store em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;background:#c8f03c;color:#05080d}
-.afeat.lg:last-child{grid-column:span 2}
 /* Apple page: transparent nav sits on black, so flip it to light until it turns solid */
 @media(min-width:761px){
  body:has(.ahero) .nav:not(.solid) .brand{filter:invert(1) brightness(2)}
  body:has(.ahero) .nav:not(.solid) nav a{color:rgba(255,255,255,.86)}
  body:has(.ahero) .nav:not(.solid) nav a:hover{color:#fff}
  body:has(.ahero) .nav:not(.solid) .navcta{background:#c8f03c;color:#05080d}
+}
+/* Apple page feature tiles: phone sizing */
+.fv.fv-lock{left:50%;right:auto;margin-left:0;transform:translateX(-50%)}
+@media(max-width:760px){
+ .afeat{min-height:360px}
+ .fv{height:150px}
+ .fv-type{gap:16px}.fv-type .aa{font-size:64px}
+ .fv-type .fsw{grid-template-columns:repeat(2,32px);gap:6px}.fv-type .fsw i{height:32px;border-radius:9px}
+ .fv-type .tog{width:56px;height:32px}.fv-type .tog i{width:26px;height:26px;top:3px}
+ @keyframes atog{0%,45%{left:27px}50%,95%{left:3px}100%{left:27px}}
+ .fv-widget .wg{width:112px;height:112px;border-radius:24px}
+ .fv-a11y{gap:14px}.fv-a11y span{font-size:calc(var(--s) * 36px)}
 }
