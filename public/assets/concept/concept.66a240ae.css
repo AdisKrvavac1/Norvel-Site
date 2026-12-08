@@ -1297,3 +1297,17 @@ body:has(.hero-glass,.phero-glass) .nav:not(.solid):not(.open) .burger:after{bac
 .fphoto img{display:block;width:100%;height:100%;object-fit:cover}
 .fphoto figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(5,8,13,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media(max-width:760px){.fphoto{max-width:320px}}
+/* founder block: larger portrait on desktop with text set to its height; full-bleed portrait on phones */
+@media(min-width:761px){
+ .founder .fgrid2{grid-template-columns:minmax(320px,440px) 1fr;gap:72px;align-items:stretch}
+ .founder .fgrid2>div{display:flex;flex-direction:column;justify-content:center}
+ .founder h2{font-size:clamp(40px,4.4vw,60px);line-height:1.04;max-width:12ch;margin-bottom:24px}
+ .founder .flead{font-size:22px;max-width:46ch}
+ .founder p{max-width:52ch}
+}
+@media(max-width:760px){
+ .founder{padding-top:0}
+ .founder .fgrid2{gap:32px}
+ .fphoto{max-width:none;width:auto;margin:0 -24px;border-radius:0}
+ .fphoto figcaption{left:24px;bottom:20px}
+}
