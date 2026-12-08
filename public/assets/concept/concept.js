@@ -88,7 +88,8 @@ void main(){
     const U = n => gl.getUniformLocation(pr, n), uR = U("R"), uT = U("T"), uS = U("S"), uD = U("D"), uM = U("M"), uMODE = U("MODE"), uCA = U("CA"), uCB = U("CB"),
       uGEO = U("GEO"), uMK = U("MK"), uAMP = U("AMP"), uANG = U("ANG"), uC = U("LC");
     const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-    const host = cv.parentNode, ds = host.dataset, geo = +ds.geo || 0, period = +ds.period || 12;
+    const host = cv.parentNode, ds = host.dataset, geo = +ds.geo || 0, period = +ds.period || 12, still = ds.still === "1";
+    let drawn = false;
     gl.uniform1f(uGEO, geo); gl.uniform1f(uMK, +ds.mk || 0); gl.uniform1f(uANG, +ds.ang || 0); gl.uniform2f(uC, .5, .5);
     let ca = null, cb = null, ta = null, tb = null;
     const setPal = str => { const [a, b] = str.split(","); ta = hx(a); tb = hx(b); if (!ca) { ca = ta.slice(); cb = tb.slice(); } };
@@ -102,6 +103,9 @@ void main(){
     host.glass = { setPal, kick: (k = 2.4) => { amp = k; }, ptr: (x, y) => { px = x; py = y; } };
     return (t, force) => {
       if (!vis && !force) return;
+      /* inner-page headers: one quiet still frame, redrawn only on resize */
+      if (still && drawn && !force) return;
+      drawn = true;
       const dt = force ? 1 : Math.min(.1, Math.max(0, t - prevT)); prevT = t;
       const k = 1 - Math.exp(-dt * 3.2);
       amp += (1 - amp) * (1 - Math.exp(-dt * 1.4));
@@ -153,7 +157,7 @@ void main(){
   const frmEls = [...frames.children];
   const CODE = ['<span class="k">const</span> hero = {', '  title: <span class="s">"Senior design."</span>,', '  cms: <span class="s">"case-studies"</span>,', '  motion: <span class="k">true</span>,', '};', '<span class="k">webflow</span>.publish(<span class="s">"prod"</span>)'];
   const code = $("#code"), pub = $("#pub"), fan = $("#fan"), ch = $("#ch"), rev = $("#rev");
-  $("#rows").innerHTML = [["Acme Studio", "€2,400"], ["MM Mostar", "€860"], ["Lumen Labs", "€5,100"], ["North & Co", "€1,750"]]
+  $("#rows").innerHTML = [["Acme Studio", "€2,400"], ["Harbor Café", "€860"], ["Lumen Labs", "€5,100"], ["North & Co", "€1,750"]]
     .map((r, i) => `<div class="row" style="animation-delay:${i * .35}s"><span>${r[0]}</span><span>${r[1]}<em>Paid</em></span></div>`).join("");
   const P = [90, 82, 86, 70, 74, 58, 62, 44, 40, 30, 26, 14];
   const aig = $("#aig"), AIC = ["#c8f03c", "#9fd8ff", "#6ef2c9", "#d4c2ff", "#ffd36e", "#0b0e13", "#c8f03c", "#9fd8ff", "#6ef2c9", "#d4c2ff"];
@@ -273,16 +277,16 @@ void main(){
     const g = out ? 0 : Math.min(12, Math.floor(seg(k, .3, 2.6) * 12.99));
     isoT.forEach((el, i) => { el.className = out ? "" : (k > 3.4 ? (i === 6 ? "pick" : "dim") : (i < g ? "gen" : "")); });
     isob.classList.toggle("on", !out && k > 3.9);
-    pcN.textContent = (out ? 0 : Math.round(10 * seg(k, .3, 2.6))) + "×";
+    if (pcN) pcN.textContent = (out ? 0 : Math.round(10 * seg(k, .3, 2.6))) + "×";
     // D — status calls appear, then dissolve; the release ships
     k = t % 8; out = k > 7.5;
     mevs.forEach((el, i) => { el.classList.toggle("in", !out && k > .2 + i * .35); el.classList.toggle("gone", !out && k > 2.4 + i * .45); });
     mship.classList.toggle("on", !out && k > 4.1);
-    pdN.textContent = out || k < 2.4 ? 3 : Math.max(0, 3 - mevs.filter((_, i) => k > 2.4 + i * .45).length);
+    if (pdN) pdN.textContent = out || k < 2.4 ? 3 : Math.max(0, 3 - mevs.filter((_, i) => k > 2.4 + i * .45).length);
     // E — hand-offs shatter the idea; one team keeps it whole
     k = t % 8; out = k > 7.5;
     shards.classList.toggle("split", !out && k > .6 && k < 6.8);
-    peN.textContent = (out ? 0 : Math.round(100 * seg(k, .4, 2.8))) + "%";
+    if (peN) peN.textContent = (out ? 0 : Math.round(100 * seg(k, .4, 2.8))) + "%";
   }
   return problem;
   })() : null;
@@ -344,27 +348,53 @@ void main(){
     $$("#pjgrid .pjcard").forEach(c => c.classList.toggle("hide", !!f && !c.dataset.cat.includes(f)));
   }));
 
-  /* contact form: endpoint if configured, otherwise opens the email app */
+  /* contact form: endpoint if configured, otherwise opens the email app — with a visible fallback,
+     because mailto does nothing on machines without a mail client (webmail, locked-down laptops) */
+  const SVC = { "brand-identity": "Brand & Identity", "web-design": "Web Design", "webflow-development": "Webflow Development", "saas-products": "SaaS Products", "apple-apps": "Apple Platform Apps" };
+  const ERR = { name: "Add your name so we know who to reply to.", email: "Add a valid email address so we can reply.", message: "Tell us a little about the project.", role: "Add your role.", consent: "Tick the box so we can publish your review." };
   $$("[data-cform]").forEach(form => {
     const st = form.querySelector(".fstat");
+    try { const pre = SVC[new URLSearchParams(location.search).get("s")]; if (pre) { const box = form.querySelector(`input[name="services"][value="${pre}"]`); if (box) box.checked = true; } } catch (e) {}
+    const check = f => {
+      const bad = (f.type === "checkbox" ? !f.checked : !f.value.trim()) || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
+      const wrap = f.closest(".fld") || f.closest(".ck2"); if (!wrap) return !bad;
+      wrap.classList.toggle("err", bad);
+      let m = wrap.querySelector(".ferr");
+      if (bad) {
+        if (!m) { m = document.createElement("small"); m.className = "ferr"; m.id = "e-" + (f.name || Math.random().toString(36).slice(2)); wrap.appendChild(m); }
+        m.textContent = ERR[f.name] || "This field is required."; f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", m.id);
+      } else if (m) { m.remove(); f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); }
+      return !bad;
+    };
+    form.querySelectorAll("[required]").forEach(f => f.addEventListener("blur", () => { if (f.value || f.type === "checkbox") check(f); }));
     form.addEventListener("submit", async ev => {
       ev.preventDefault();
-      let ok = true;
-      form.querySelectorAll("[required]").forEach(f => { const bad = (f.type === "checkbox" ? !f.checked : !f.value.trim()) || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value)); (f.closest(".fld") || f.closest(".ck2")).classList.toggle("err", bad); if (bad) ok = false; });
-      if (!ok) { st.textContent = "Please fill in the highlighted fields."; return; }
+      let ok = true, first = null;
+      form.querySelectorAll("[required]").forEach(f => { if (!check(f)) { ok = false; first = first || f; } });
+      if (!ok) { st.textContent = "A few fields need attention."; first && first.focus(); return; }
       if (form._gotcha && form._gotcha.value) return;
       const d = new FormData(form), svc = d.getAll("services").join(", "), ep = form.dataset.endpoint;
       if (ep) {
         st.textContent = "Sending…";
-        try { const r = await fetch(ep, { method: "POST", body: d, headers: { Accept: "application/json" } }); if (!r.ok) throw 0; form.reset(); st.textContent = "Thanks — we’ll reply within one business day."; }
+        try { const r = await fetch(ep, { method: "POST", body: d, headers: { Accept: "application/json" } }); if (!r.ok) throw 0; form.reset(); st.textContent = "Thanks, we’ll reply within one business day."; }
         catch (e) { st.textContent = "Something went wrong. Email us at " + form.dataset.email; }
         return;
       }
       const rev = form.dataset.kind === "review";
+      const subj = (rev ? "Review — " : "New project — ") + d.get("name");
       const body = rev ? `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nRole: ${d.get("role") || "-"}\nCompany: ${d.get("company") || "-"}\nPermission to publish: yes\n\n${d.get("message")}`
         : `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nCompany: ${d.get("company") || "-"}\nServices: ${svc || "-"}\nBudget: ${d.get("budget") || "-"}\n\n${d.get("message")}`;
-      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent((rev ? "Review — " : "New project — ") + d.get("name"))}&body=${encodeURIComponent(body)}`;
-      st.textContent = "Opening your email app…";
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      st.textContent = "Your email app should open with the message ready to send.";
+      let fb = form.querySelector(".ffb");
+      if (!fb) {
+        fb = document.createElement("div"); fb.className = "ffb";
+        fb.innerHTML = `<p><b>Nothing opened?</b> Send it to <a href="mailto:${form.dataset.email}">${form.dataset.email}</a>. Your message is copied below.</p><div class="ffb-row"><button type="button" class="btn ghost ffb-a">Copy address</button><button type="button" class="btn ghost ffb-m">Copy message</button></div>`;
+        form.appendChild(fb);
+      }
+      const cp = (txt, b) => { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = "Copied"; }).catch(() => { b.textContent = "Select and copy manually"; }); };
+      fb.querySelector(".ffb-a").onclick = e => cp(form.dataset.email, e.currentTarget);
+      fb.querySelector(".ffb-m").onclick = e => cp(subj + "\n\n" + body, e.currentTarget);
     });
   });
 

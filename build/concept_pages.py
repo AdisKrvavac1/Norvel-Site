@@ -45,7 +45,7 @@ def pal_for(key):
 
 def glass_bg(key):
     a, b = pal_for(key)
-    return f'<div class="grad grad-ph glass" aria-hidden="true" data-pal="{a},{b}"><canvas class="glcv"></canvas></div>'
+    return f'<div class="grad grad-ph glass" aria-hidden="true" data-pal="{a},{b}" data-still="1"><canvas class="glcv"></canvas></div>'
 
 
 def phero(eyebrow, title, lead, right="", crumbs=None, extra="", cls="", pal=None):
@@ -115,7 +115,7 @@ def page_projects():
     body = phero("Work", PROJECTS_PAGE["title"], PROJECTS_PAGE["lead"], right, pal="work") + f"""
 <section class="sec pjsec"><div class="pbg pbg-work" aria-hidden="true"></div><div class="wrap">
   <div class="filters" role="toolbar" aria-label="Filter projects">{chips}</div>
-  <div class="pjgrid" id="pjgrid">{cards}</div>
+  <h2 class="sr">Case studies</h2><div class="pjgrid" id="pjgrid">{cards}</div>
 </div></section>"""
     return body
 
@@ -174,7 +174,7 @@ def page_services():
     eng = "".join(f"""<div class="eng{' hl' if k == 1 else ''}" data-rv><h3>{e(a)}</h3><p>{e(b)}</p><ul class="checks">{''.join(f'<li>{CHECK}<span>{e(x)}</span></li>' for x in c)}</ul><a class="btn{'' if k == 1 else ' ghost dark'}" href="/contact/">Start a {e(a.lower())} {ARROW}</a></div>"""
                   for k, (a, b, c) in enumerate(SERVICES_PAGE["engagements"]))
     body = phero(SERVICES_PAGE["eyebrow"], SERVICES_PAGE["title"], SERVICES_PAGE["lead"], pal="services") + f"""
-<section class="sec pt0"><div class="wrap pillars">{''.join(pillars)}</div></section>
+<section class="sec pt0"><div class="wrap pillars"><h2 class="sr">Service pillars</h2>{''.join(pillars)}</div></section>
 <section class="sec soft"><div class="wrap">
   <div class="eyebrow">Engagement</div><h2>{e(SERVICES_PAGE['engage_title'])}</h2>
   <div class="engs">{eng}</div>
@@ -187,7 +187,7 @@ def page_services():
 def page_service(sp):
     cover = BYSLUG[sp["cover"]]
     right = frame(B.project_images(cover)[0], f'{sp["pillar"]} — {cover["name"]}', cover.get("url", ""), lazy=False)
-    ctas = f'<div class="ctas"><a class="btn" href="/contact/">Start a project {ARROW}</a><a class="btn ghost" href="/projects/">See our work ›</a></div>'
+    ctas = f'<div class="ctas"><a class="btn" href="/contact/?s={sp["slug"]}">Start a project {ARROW}</a><a class="btn ghost" href="/projects/">See our work ›</a></div>'
     dl = "".join(f'<div class="dcard" data-rv><span class="dico">{k + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for k, (a, b) in enumerate(sp["deliverables"]))
     work = "".join(any_card(s) for s in sp["work"])
     body = phero(sp["pillar"], sp["title"], sp["lead"], right, crumbs=[("Services", "/services/"), (sp["pillar"], "")], extra=ctas, cls="phero--svc", pal=sp["slug"]) + f"""
@@ -211,13 +211,22 @@ def page_service(sp):
 def page_about():
     A = ABOUT_PAGE
     right = f"""<div class="mk2 aboutcard">
-  <div class="arow"><b>{len(SERVICES["items"])}</b><span>service pillars, one team</span></div>
+  <div class="arow"><b>{len(SERVICES["items"])}</b><span>service pillars, one point of contact</span></div>
   <div class="arow"><b>{len(PROJECTS)}</b><span>flagship case studies</span></div>
-  <div class="arow"><b>10×</b><span>directions explored per project</span></div>
+  <div class="arow"><b>2 wks</b><span>to first live release</span></div>
   <div class="arow"><b>1</b><span>senior point of contact</span></div>
 </div>"""
     story = "".join(f'<p data-rv>{e(x)}</p>' for x in A["story"])
     body = phero(A["eyebrow"], A["title"], A["lead"], right, pal="about") + f"""
+<section class="sec founder"><div class="wrap fgrid2">
+  <div class="fmono" aria-hidden="true">{AP.MARK}<span>AK</span></div>
+  <div data-rv>
+    <h2>The person you’ll work with.</h2>
+    <p class="flead">I’m Adis Krvavac, founder and senior designer at Norvel. I spent about five years at Mayven Studios designing and building for teams like a16z, Lightspeed Venture Partners and HP Workforce Experience.</p>
+    <p>Norvel is how I work now: senior design and development from first sketch to launch, with trusted specialists brought in when a project needs them. When you email Norvel, you’re emailing me.</p>
+    <div class="ctas"><a class="btn" href="mailto:{SITE['email']}">Email Adis {ARROW}</a><a class="btn ghost" href="/projects/">See the work ›</a></div>
+  </div>
+</div></section>
 <section class="sec"><div class="wrap split">
   <div><div class="eyebrow">Our story</div><h2>{e(A['story_title'])}</h2></div>
   <div class="story">{story}</div>
@@ -259,7 +268,7 @@ def page_testimonials():
     <label class="fld"><span>Your review *</span><textarea name="message" rows="4" required placeholder="What was it like to work with us, and what changed after launch?"></textarea></label>
     <label class="ck2"><input type="checkbox" name="permission" value="yes" required> I agree that Norvel may publish this review with my name, role and company.</label>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-    <div class="ffoot"><button class="btn" type="submit">Send review {ARROW}</button><span class="fstat" aria-live="polite"></span></div>
+    <div class="ffoot"><button class="btn" type="submit">Send review {ARROW}</button><span class="fstat" role="status" aria-live="polite"></span></div>
   </form>
 </div></section>"""
     # header + client wall share ONE glass backdrop, so there is no seam between two reed patterns
@@ -321,7 +330,7 @@ def page_insights():
   {post_art(q)}
   <div class="postmeta"><div class="pm2"><span class="tag">{e(q['category'])}</span><span>{e(q['date'])} · {e(q['read'])}</span></div><h3>{e(q['title'])}</h3><p>{e(q['excerpt'])}</p><span class="more">Read article {ARROW}</span></div>
 </a>""" for k, q in enumerate(POSTS))
-    body = phero("Insights", "Notes on design, Webflow and AI-native studios", "Practical guides from the work we do every day — written for marketing teams and founders choosing how to build.", pal="insights") + f'<section class="sec pt0"><div class="wrap">{cards}</div></section>'
+    body = phero("Insights", "Notes on design, Webflow and AI-native studios", "Practical guides from the work we do every day — written for marketing teams and founders choosing how to build.", pal="insights") + f'<section class="sec pt0"><div class="wrap"><h2 class="sr">Articles</h2>{cards}</div></section>'
     return body
 
 

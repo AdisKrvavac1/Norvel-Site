@@ -451,7 +451,7 @@ def page_home():
   {stairs('var(--fog)', 'var(--ink)', rev=True)}
 </main>
 """
-    write("index.html", head("", SITE["description"], "/", ld=[faq_ld(FAQS["items"], "/")]) + body + footer())
+    write("index.html", head("", SITE["description"], "/") + body + footer())
 
 
 def page_projects():
@@ -588,12 +588,12 @@ def extras():
 
 > {SITE['description']}
 
-Norvel is an independent, AI-native design and technology studio (norvelstudio.com). One senior team handles brand identity, website design and Webflow development end to end, using AI to explore and ship faster while senior designers own every decision. Clients are primarily in the United States and Europe. Contact: {SITE['email']}.
+Norvel is an independent, AI-native design and technology studio (norvelstudio.com). One senior lead handles brand identity, website design, Webflow development, SaaS products and native Apple apps end to end, using AI to explore and ship faster while senior designers own every decision. Clients are primarily in the United States and Europe. Contact: {SITE['email']}.
 
 ## Services
 {svc}
 
-Ways to work together: fixed-scope projects, monthly retainers, or a fractional design & Webflow team.
+Ways to work together: fixed-scope projects, monthly retainers, or an embedded senior design partner.
 
 ## Selected work
 {proj}
@@ -762,7 +762,7 @@ def page_about():
 </main>
 """
     write("about/index.html", head("About Norvel — AI-Native Design & Webflow Studio",
-              "Norvel is an independent, AI-native design and technology studio: brand, web design and Webflow development handled by one senior team.",
+              "Norvel is an independent design and technology studio: brand, web, SaaS and Apple apps handled by one senior lead.",
               "/about/", crumbs=[("About", "/about/")]) + body + footer())
 
 
@@ -805,7 +805,7 @@ def page_services():
 </main>
 """
     write("services/index.html", head("Web Design, Webflow Development & Brand Identity Services | Norvel",
-              "Website design, Webflow development and brand identity from one senior studio. Projects, retainers or a fractional design & Webflow team.",
+              "Brand identity, web design, Webflow development, SaaS products and Apple apps from one senior-led studio. Projects, retainers or an embedded design partner.",
               "/services/", crumbs=[("Services", "/services/")],
               ld=[faq_ld(FAQS["items"], "/services/")] + [{"@type": "Service", "@id": f"{SITE['url']}/services/#{k}", "name": t,
                   "description": d, "provider": {"@id": ORG_ID}, "areaServed": ["United States", "Europe"],
