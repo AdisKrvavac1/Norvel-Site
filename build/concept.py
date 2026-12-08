@@ -82,6 +82,8 @@ def cover_flow():
 
 def services_bento():
     (b_t, b_d, _), (w_t, w_d, _), (d_t, d_d, _), (s_t, s_d, _) = SERVICES["items"][:4]
+    import apple as AP
+    a_t, a_d, _ = SERVICES["items"][4]
     return f'''
   <div class="b c3" data-rv><h3>{e(b_t)}</h3><p>{e(b_d)}</p><div class="viz"><div class="marks" id="marks"></div></div></div>
   <div class="b c3" data-rv><h3>{e(w_t)}</h3><p>{e(w_d)}</p><div class="viz"><div class="frames" id="frames"></div></div></div>
@@ -92,7 +94,8 @@ def services_bento():
     <div class="aicur" id="aicur"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.6L6.4 16z" fill="#0b0e13" stroke="#fff" stroke-width="1.2"/></svg><em>Senior designer</em></div>
     <div class="mk aiok" id="aiok"><b>✓</b>Direction 07 · approved</div>
   </div></div></div>
-  <div class="b c4" data-rv><h3>{e(s_t)}</h3><p>Custom platforms for clients — now building one for MTTO — and our own SaaS: Finovo, InvoicePro, NoWay!</p><div class="viz"><div class="dash"><div class="chart"><small>Finovo · revenue</small><b id="rev">€48,210</b><svg id="ch" viewBox="0 0 260 110" preserveAspectRatio="none"></svg></div><div class="inv"><small>InvoicePro · latest</small><div id="rows"></div></div></div></div></div>'''
+  <div class="b c4" data-rv><h3>{e(s_t)}</h3><p>Custom platforms for clients — now building one for MTTO — and our own SaaS: Finovo, InvoicePro, NoWay!</p><div class="viz"><div class="dash"><div class="chart"><small>Finovo · revenue</small><b id="rev">€48,210</b><svg id="ch" viewBox="0 0 260 110" preserveAspectRatio="none"></svg></div><div class="inv"><small>InvoicePro · latest</small><div id="rows"></div></div></div></div></div>
+  {AP.bento_card(a_t, a_d, ARROW)}'''
 
 
 ICONS = [
@@ -235,7 +238,7 @@ def shell(title, desc, body, active="", with_cta=True):
 <footer class="foot"><div class="wrap">
   <div class="fcols"><div>{logo()}<p>{e(HERO["intro"])}</p></div>
     <div><strong class="h6">Studio</strong><a href="/about/">About</a><a href="/projects/">Work</a><a href="/testimonials/">Clients</a><a href="/insights/">Insights</a></div>
-    <div><strong class="h6">Services</strong><a href="/services/brand-identity/">Brand &amp; Identity</a><a href="/services/web-design/">Web Design</a><a href="/services/webflow-development/">Webflow Development</a><a href="/services/saas-products/">SaaS Products</a></div>
+    <div><strong class="h6">Services</strong><a href="/services/brand-identity/">Brand &amp; Identity</a><a href="/services/web-design/">Web Design</a><a href="/services/webflow-development/">Webflow Development</a><a href="/services/saas-products/">SaaS Products</a><a href="/services/apple-apps/">Apple Platform Apps</a></div>
     <div><strong class="h6">Contact</strong><a href="/contact/">Start a project</a><a href="mailto:{SITE["email"]}">{SITE["email"]}</a>{"".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SITE["socials"])}</div></div>
   <div class="fbot"><span>© 2026 Norvel Studio</span><span>Designed &amp; built by Norvel</span></div>
 </div></footer>

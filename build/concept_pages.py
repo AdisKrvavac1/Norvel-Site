@@ -8,10 +8,11 @@ from data import (SITE, PROJECTS, IN_DEVELOPMENT, PROJECTS_PAGE, SERVICES, SERVI
                   TESTIMONIALS, TESTIMONIALS_PAGE, CONTACT_PAGE, FAQS, POSTS, AUTHOR)
 from concept import ARROW, model_cards
 import build as B
+import apple as AP
 
 BYSLUG = {p["slug"]: p for p in PROJECTS + IN_DEVELOPMENT}
 DEV = {p["slug"] for p in IN_DEVELOPMENT}
-PILLAR_SLUG = {"Brand & Identity": "brand-identity", "Web Design": "web-design", "Webflow Development": "webflow-development", "SaaS Products": "saas-products"}
+PILLAR_SLUG = {"Brand & Identity": "brand-identity", "Web Design": "web-design", "Webflow Development": "webflow-development", "SaaS Products": "saas-products", "Apple Platform Apps": "apple-apps"}
 CHECK = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#c8f03c"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#0b0e13" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
@@ -28,7 +29,7 @@ def frame(src, alt, url="", lazy=True, cls=""):
 # animated fractal-glass header backgrounds: two accent colours per page
 PALS = {
     "work": ("#9a7cff", "#7fd4ff"), "services": ("#4fb3ff", "#6ef2c9"), "brand-identity": ("#ffb347", "#ff5fa2"),
-    "web-design": ("#a98bff", "#c8f03c"), "webflow-development": ("#5ab8ff", "#a98bff"), "saas-products": ("#3fe0b0", "#c8f03c"),
+    "web-design": ("#a98bff", "#c8f03c"), "webflow-development": ("#5ab8ff", "#a98bff"), "saas-products": ("#3fe0b0", "#c8f03c"), "apple-apps": ("#c8f03c", "#7fd4ff"),
     "about": ("#ffb347", "#c8f03c"), "testimonials": ("#ff6fae", "#a98bff"), "insights": ("#5ab8ff", "#ffb347"),
     "contact": ("#c8f03c", "#6ef2c9"), "404": ("#ff5fa2", "#ffb347"),
 }
@@ -164,11 +165,11 @@ def page_services():
     for k, (t, d, items) in enumerate(SERVICES["items"]):
         slug = PILLAR_SLUG[t]
         sp = next(x for x in SERVICE_PAGES if x["slug"] == slug)
-        cover = B.project_images(BYSLUG[sp["cover"]])[0]
+        cover = B.project_images(BYSLUG[sp["cover"]])[0] if sp["cover"] in BYSLUG else ""
         li = "".join(f"<li>{CHECK}<span>{e(x)}</span></li>" for x in items)
         pillars.append(f"""<article class="pillar{' rev' if k % 2 else ''}" data-rv>
   <div class="plcopy"><span class="sn">0{k + 1}</span><h3>{e(t)}</h3><p>{e(d)}</p><ul class="checks">{li}</ul><a class="btn ghost dark" href="/services/{slug}/">Explore {e(t)} {ARROW}</a></div>
-  <div class="plviz"><div class="pgr pgr-a"></div><div class="plframe">{frame(cover, t + ' — ' + BYSLUG[sp['cover']]['name'], BYSLUG[sp['cover']].get('url', ''))}</div></div>
+  <div class="plviz">{AP.devices("adev-pillar") if slug == "apple-apps" else f'<div class="pgr pgr-a"></div><div class="plframe">{frame(cover, t + " — " + BYSLUG[sp["cover"]]["name"], BYSLUG[sp["cover"]].get("url", ""))}</div>'}</div>
 </article>""")
     eng = "".join(f"""<div class="eng{' hl' if k == 1 else ''}" data-rv><h3>{e(a)}</h3><p>{e(b)}</p><ul class="checks">{''.join(f'<li>{CHECK}<span>{e(x)}</span></li>' for x in c)}</ul><a class="btn{'' if k == 1 else ' ghost dark'}" href="/contact/">Start a {e(a.lower())} {ARROW}</a></div>"""
                   for k, (a, b, c) in enumerate(SERVICES_PAGE["engagements"]))
@@ -210,7 +211,7 @@ def page_service(sp):
 def page_about():
     A = ABOUT_PAGE
     right = f"""<div class="mk2 aboutcard">
-  <div class="arow"><b>4</b><span>service pillars, one team</span></div>
+  <div class="arow"><b>{len(SERVICES["items"])}</b><span>service pillars, one team</span></div>
   <div class="arow"><b>{len(PROJECTS)}</b><span>flagship case studies</span></div>
   <div class="arow"><b>10×</b><span>directions explored per project</span></div>
   <div class="arow"><b>1</b><span>senior point of contact</span></div>
@@ -351,7 +352,8 @@ def build_all(out, shell):
         out(f"projects/{p['slug']}/index.html", shell(f"{p['name']} — {p['summary']} | Norvel", p["card"], page_project(i, p), "projects")); n += 1
     out("services/index.html", shell("Services | Norvel", SERVICES_PAGE["lead"], page_services(), "services")); n += 1
     for sp in SERVICE_PAGES:
-        out(f"services/{sp['slug']}/index.html", shell(sp["seo_title"], sp["description"], page_service(sp), "services")); n += 1
+        body = AP.page(sp, steps, faq_section, glass_bg, ARROW, CHECK) if sp["slug"] == "apple-apps" else page_service(sp)
+        out(f"services/{sp['slug']}/index.html", shell(sp["seo_title"], sp["description"], body, "services")); n += 1
     out("about/index.html", shell("About | Norvel", ABOUT_PAGE["lead"], page_about(), "about")); n += 1
     out("testimonials/index.html", shell("Clients | Norvel", TESTIMONIALS_PAGE["lead"], page_testimonials(), "testimonials")); n += 1
     out("contact/index.html", shell("Contact | Norvel", CONTACT_PAGE["lead"], page_contact(), "contact", with_cta=False)); n += 1

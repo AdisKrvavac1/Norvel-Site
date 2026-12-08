@@ -9,6 +9,7 @@ Norvel is an independent, AI-native design and technology studio (norvelstudio.c
 - **Web Design**: Websites designed around what your visitors need to understand, feel and do — then prototyped before a line of code. Includes: UX structure & information architecture, Responsive UI design, Interactive prototypes, Design systems for the web.
 - **Webflow Development**: Production-grade Webflow builds: fast, accessible, CMS-driven and easy for your team to run after launch. Includes: Webflow & custom code, CMS architecture, GSAP & scroll interactions, SEO, performance & analytics.
 - **SaaS Products**: Custom SaaS products and web platforms — scoped as an MVP, designed with care and shipped to production. We also build and run our own products. Includes: Product strategy & MVP scope, Product & dashboard UI design, Full-stack web apps, portals & custom CMS, Hosting, maintenance & iteration.
+- **Apple Platform Apps**: Native apps for iPhone, iPad, Mac, Apple Watch and Vision Pro — designed to Apple’s standards, built in Swift and shipped to the App Store. Includes: Native iOS & iPadOS apps, macOS, watchOS & visionOS, SwiftUI design systems & widgets, App Store launch & updates.
 
 Ways to work together: fixed-scope projects, monthly retainers, or a fractional design & Webflow team.
 
@@ -29,10 +30,11 @@ Ways to work together: fixed-scope projects, monthly retainers, or a fractional 
 - **What does “AI-native” mean for my project?** AI speeds up research, exploration and production, so we can show you more directions earlier. Every decision, review and final output is still made by a senior designer.
 - **Which tools do you work with?** Figma for design, Adobe Creative Cloud for brand and illustration, Webflow for development, and GSAP for motion — plus AI tools across the whole process.
 - **Do you only build in Webflow?** Webflow is our default because it gives your team full control after launch. For special cases we also deliver custom-coded static sites.
-- **Can you handle both branding and the website?** Yes — that’s the point. Brand, web design, Webflow development and SaaS products are four equal pillars, handled by one team so nothing gets lost in hand-offs.
+- **Can you handle both branding and the website?** Yes — that’s the point. Brand, web design, Webflow development, SaaS products and native Apple apps are five equal pillars, handled by one team so nothing gets lost in hand-offs.
 - **Where are you based?** We’re a remote-first studio working with clients in the US and Europe, across time zones.
 
 ## Service pages
+- [Apple Platform Apps](https://norvelstudio.com/services/apple-apps/): Norvel designs and builds native Apple apps in Swift and SwiftUI — iPhone, iPad, Mac, Apple Watch and Vision Pro — from first prototype to App Store launch.
 - [SaaS Products](https://norvelstudio.com/services/saas-products/): Norvel designs and builds SaaS products and custom web platforms: MVP scoping, product UI, full-stack web apps, portals and custom CMS — hosted and maintained.
 - [Webflow Development](https://norvelstudio.com/services/webflow-development/): Norvel builds production-grade Webflow websites: custom code, CMS architecture, GSAP interactions, SEO and performance — handed over so your team can run it.
 - [Web Design](https://norvelstudio.com/services/web-design/): Strategic website design for SaaS, AI and B2B companies: information architecture, UX, UI design and interactive prototypes — by a senior, AI-native studio.
