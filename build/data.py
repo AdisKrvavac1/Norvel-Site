@@ -19,10 +19,10 @@ HERO = {
 
 PROBLEM = {
     "eyebrow": "The problem",
-    "title_a": "The old agency model is",
-    "strike": "broken",
-    "title_b": "done.",
-    "lead": "Traditional agencies are slow, expensive and buried in process. That model doesn’t survive in a world where AI exists.",
+    "title_a": "Your company moves fast.",
+    "strike": "",
+    "title_b": "Your website should too.",
+    "lead": "Too many teams wait months for a site, lose the idea somewhere between six people, and launch something that’s already behind the product. Norvel exists to close that gap.",
     "rows": [
         ("Months of meetings before a single pixel", "5", "Service pillars, one point of contact"),
         ("Layers of account managers between you and the work", "5+", "Years of senior experience"),

@@ -276,7 +276,7 @@ def home():
 
 <section class="sec pbsec" id="problem"><div class="wrap">
   <div class="eyebrow">{e(PROBLEM["eyebrow"])}</div>
-  <h2 class="lead2">{e(PROBLEM["title_a"])} <s>{e(PROBLEM["strike"])}</s> {e(PROBLEM["title_b"])} <span>{e(PROBLEM["lead"])}</span></h2>
+  <h2 class="lead2">{e(PROBLEM["title_a"])}{(" <s>" + e(PROBLEM["strike"]) + "</s>") if PROBLEM["strike"] else ""} {e(PROBLEM["title_b"])} <span>{e(PROBLEM["lead"])}</span></h2>
   <div class="pgrid">{problem_cards()}</div>
 </div></section>
 <div class="pmodal" id="pmodal" hidden><div class="pmbox" role="dialog" aria-modal="true" aria-labelledby="pmt"><button class="pmx" id="pmx" aria-label="Close">×</button><div class="eyebrow" id="pme"></div><h3 id="pmt"></h3><p id="pmp"></p><a class="btn" href="/contact/">Start a project {ARROW}</a></div></div>
