@@ -542,6 +542,325 @@ SERVICE_PAGES = [
 AUTHOR = {"name": "Adis Krvavac", "role": "Founder, Norvel Studio"}
 
 POSTS = [
+    {'slug': 'webflow-vs-custom-code-startup-website',
+     'title': 'Webflow or custom code for your startup website? An honest way to decide',
+     'seo_title': 'Webflow vs Custom Code for a Startup Website: How to Choose | Norvel',
+     'description': 'Should an early-stage startup build its website in Webflow or custom code? A practical framework '
+                    'based on who edits the site, what the site has to do, and who will own it after launch.',
+     'date': '2027-01-04',
+     'read': '5 min read',
+     'category': 'Webflow',
+     'excerpt': 'Founders ask us this all the time. The right answer depends less on technology and more on who needs to '
+                'change the site on a Friday afternoon.',
+     'body': [('p',
+               '**TL;DR:** If your website is mainly there to tell your story, rank in search and turn visitors into '
+               'conversations, start in Webflow. If the website is part of the product itself — logins, dashboards, '
+               'complex logic, heavy real-time 3D — build it in code. Most early-stage startups belong in the first group, '
+               'and can rebuild later when they actually need to.'),
+              ('h2', 'Why this question comes up so often'),
+              ('p',
+               'Early teams are usually engineering-led. Writing the marketing site in the same stack as the product feels '
+               'natural: the developers are already there, and code can do anything. Then the first campaign arrives, '
+               'marketing needs a landing page by Thursday, and every headline change becomes a ticket in the product '
+               'backlog.'),
+              ('p',
+               'The question isn’t really “which tool is better”. It is “who should be able to change this website, and '
+               'how fast”.'),
+              ('h2', 'Choose Webflow if'),
+              ('ul',
+               ['**Marketing needs to edit pages without developers.** New landing pages, case studies, blog posts and '
+                'pricing updates should not compete with product work.',
+                '**You want to launch in weeks, not months.** Hosting, CMS, forms and SEO basics come built in, so the '
+                'time goes into design and messaging.',
+                '**The site is mainly content, story and conversion.** That covers the homepage, product pages, use cases, '
+                'careers, insights and landing pages — most of what a startup site is.']),
+              ('h2', 'Choose custom code if'),
+              ('ul',
+               ['**The website is part of the product.** Sign-up flows, account areas, dashboards or pricing calculators '
+                'tied to your backend belong in your product stack.',
+                '**You need heavy 3D or real-time interaction.** Webflow handles a lot of motion well, but complex WebGL '
+                'scenes and data-driven interfaces are easier to own in code.',
+                '**You already have engineers who will own it.** Custom code is only cheap if someone keeps maintaining it '
+                'after launch.']),
+              ('h2', 'The hidden cost: who owns the site after launch'),
+              ('p',
+               'The build is the short part. The site then lives for years, and every week someone wants to change '
+               'something. With custom code, each change needs a developer who knows the codebase. With a well-structured '
+               'Webflow build, the marketing team edits pages from approved components, and the design stays consistent.'),
+              ('p',
+               'That structure is the part that matters. A Webflow site made of one-off sections is almost as hard to '
+               'maintain as a messy codebase. A proper component system is what lets non-developers move fast without '
+               'breaking the brand — which is also why it matters even more now that [AI agents can edit Webflow '
+               'sites](/insights/ai-agents-editing-webflow-site-guardrails/).'),
+              ('h2', 'A hybrid is often the answer'),
+              ('p',
+               'You don’t have to pick one for everything. A common setup: the marketing site in Webflow on your main '
+               'domain, and the product on its own subdomain in code. Marketing owns one, engineering owns the other, and '
+               'nobody waits on the other team.'),
+              ('h2', 'Four questions to decide'),
+              ('ol',
+               ['Who will update the site every week — marketers or engineers?',
+                'Does the site need logins, user data or logic from your backend?',
+                'How much custom 3D or real-time interaction do you really need on day one?',
+                'Who will own the site a year from now?']),
+              ('p',
+               'If most answers point to marketing, content and speed, start in Webflow. We wrote a longer comparison for '
+               'teams weighing [Webflow against WordPress](/insights/webflow-vs-wordpress-b2b-marketing-site/) too.'),
+              ('p',
+               'The best stack is the one your team can update on a Friday afternoon. Not sure which one that is for you? '
+               '[Send us a note](/contact/) and we’ll give you an honest recommendation, whichever way it points.')]},
+    {'slug': 'how-a-website-project-works-at-norvel',
+     'title': 'How a website project works at Norvel, step by step',
+     'seo_title': 'How a Website Design Project Works at Norvel: Step by Step | Norvel',
+     'description': 'What happens between the first call and a live website: the stages of a Norvel website project, what '
+                    'you decide at each one, and how we keep it fast without endless revision loops.',
+     'date': '2026-12-23',
+     'read': '5 min read',
+     'category': 'Process',
+     'excerpt': 'No endless revision loops, no disappearing for weeks. Here is exactly what happens from the first call to '
+                'a live site, and what we need from you at each step.',
+     'body': [('p',
+               '**TL;DR:** Every Norvel website project moves through the same stages: discover, structure, design '
+               'direction, full design and motion, build, launch. One senior lead runs it end to end, you see progress '
+               'every week, and you make a few clear decisions instead of reviewing endless rounds. A focused marketing '
+               'site usually goes from brief to live in about two weeks; larger sites ship in stages.'),
+              ('h2', '1. Discover'),
+              ('p',
+               'We start with one focused workshop: who the site is for, what they need to understand, what you want them '
+               'to do, and the one message they must remember. We look at your competitors and your current site so we '
+               'know what to keep and what to leave behind.'),
+              ('p', '**What you decide:** the audience, the main action and the core message.'),
+              ('h2', '2. Structure'),
+              ('p',
+               'Before any visuals, we agree on the sitemap and the outline of each key page. This is where most websites '
+               'go wrong: they describe the company instead of answering the visitor’s questions. Getting the structure '
+               'right first saves weeks later.'),
+              ('p', '**What you decide:** which pages exist and what each one has to say.'),
+              ('h2', '3. Design direction'),
+              ('p',
+               'AI-assisted exploration lets us put many directions on the table quickly. A senior designer narrows them '
+               'down and presents two strong visual directions, applied to your real content. You pick one, and we refine '
+               'it.'),
+              ('p', '**What you decide:** the direction. One choice, not ten rounds.'),
+              ('h2', '4. Full design and motion'),
+              ('p',
+               'We design every page and every state for desktop and mobile, plus the motion that helps explain your '
+               'product. You review a clickable prototype, not a stack of static files, so feedback is about how the site '
+               'actually works.'),
+              ('h2', '5. Build'),
+              ('p',
+               'We build in the right stack for the job: Webflow for most marketing sites, code when the site is part of '
+               'the product (we explain how we choose in [Webflow or custom '
+               'code](/insights/webflow-vs-custom-code-startup-website/)). Components come first, then pages, in a staging '
+               'link you can click through every week.'),
+              ('h2', '6. Launch and handover'),
+              ('p',
+               'We test on real devices, check performance, accessibility and SEO basics, set up redirects if you are '
+               'replacing an old site, and launch. Then we show your team how to edit pages and publish content on their '
+               'own. If you want, we stay on as an ongoing partner.'),
+              ('h2', 'What keeps it fast'),
+              ('ul',
+               ['**One point of contact.** The person you brief is the person designing and shipping. Nothing gets lost '
+                'between account managers and vendors.',
+                '**Decisions, not revision loops.** Each stage ends with a clear decision, so we never redesign the whole '
+                'site in week three.',
+                '**Weekly progress you can click.** You always know where the project stands.']),
+              ('p',
+               'If your website is on the list for next year, [tell us about it](/contact/). We’ll tell you honestly what '
+               'the project would look like and how long it would take.')]},
+    {'slug': 'homepage-hero-first-five-seconds',
+     'title': 'The first five seconds: how to fix your homepage hero',
+     'seo_title': 'Homepage Hero Section: How to Fix the First Five Seconds | Norvel',
+     'description': 'Most visitors decide in seconds whether your homepage is for them. The common hero mistakes we see on '
+                    'startup sites, and a simple checklist to fix the headline, calls to action and visual.',
+     'date': '2026-12-21',
+     'read': '4 min read',
+     'category': 'Web Design',
+     'excerpt': 'Visitors decide in seconds whether to keep reading. Three hero mistakes we see on almost every startup '
+                'homepage, and how to fix each one.',
+     'body': [('p',
+               '**TL;DR:** Your homepage hero has one job: tell the right visitor what they get and what to do next, '
+               'before they scroll. Write a headline about the outcome, not the technology. Keep one primary call to '
+               'action and one secondary. Replace stock imagery with a visual of your product actually working.'),
+              ('h2', 'Why the hero matters so much'),
+              ('p',
+               'Investors, candidates and buyers all land on the same page, often from a single link in an email or a '
+               'post. Most of them will read the headline, glance at the visual and decide whether to keep going. '
+               'Everything below the fold only works if the hero earns the scroll.'),
+              ('h2', 'Mistake 1: the headline describes the technology'),
+              ('p',
+               '“AI-powered platform for unified data orchestration” tells a visitor what you built, not what they get. It '
+               'is accurate, and it is easy to skip.'),
+              ('p',
+               '**Fix it:** answer “what do I get?” in under eight words, in the language your buyers use. Put the how in '
+               'the line underneath. A quick test: could a competitor put your headline on their site unchanged? If so, it '
+               'is not specific enough.'),
+              ('h2', 'Mistake 2: too many calls to action'),
+              ('p',
+               'Book a demo, start a free trial, watch the video, read the docs, join the waitlist. When everything is a '
+               'button, nothing is the obvious next step.'),
+              ('p',
+               '**Fix it:** one primary action for the visitor you most want, and one quieter secondary action for '
+               'everyone else. Make the primary one visually dominant and keep its wording the same across the site.'),
+              ('h2', 'Mistake 3: a visual that could belong to anyone'),
+              ('p',
+               'Abstract gradients, people pointing at laptops and generic dashboards say “software company” and nothing '
+               'else.'),
+              ('p',
+               '**Fix it:** show the product doing its job. A short loop of the key interaction, a real screen with real '
+               'data, or — for products that are hard to picture — motion that explains the idea, as we did for [a '
+               'water-reuse company’s website](/insights/explaining-complex-products-with-motion/).'),
+              ('h2', 'A five-second checklist'),
+              ('ol',
+               ['Does the headline say what the visitor gets, in under eight words?',
+                'Does the line beneath it say how, and for whom?',
+                'Is there exactly one primary action?',
+                'Does the visual show your product, not a stock idea of software?',
+                'Does it all fit on a laptop screen and a phone screen without scrolling?']),
+              ('p',
+               'Small changes, big difference in the first five seconds. If you want a second pair of eyes on your '
+               'homepage, [send us the link](/contact/) and we’ll share honest notes.')]},
+    {'slug': 'explaining-complex-products-with-motion',
+     'title': 'How to explain a complex product in five seconds: motion as explanation',
+     'seo_title': 'Explaining Complex Products With Motion and 3D on Your Website | Norvel',
+     'description': 'When your technology is hard to picture, motion and 3D can explain it faster than any diagram. How we '
+                    'approached a website hero for an onsite water-reuse company, and when motion actually helps.',
+     'date': '2026-12-18',
+     'read': '5 min read',
+     'category': 'Motion & 3D',
+     'excerpt': 'Some products are hard to picture. Used right, motion is the fastest way to explain them — before a '
+                'visitor reads a single paragraph.',
+     'body': [('p',
+               '**TL;DR:** If your product is complex and your audience isn’t technical, a diagram and three paragraphs '
+               'will lose most visitors. Show the idea instead: one continuous motion that tells the story of what your '
+               'product does. Motion is not decoration. Used right, it is the fastest explanation you have.'),
+              ('h2', 'The challenge: water reuse is hard to picture'),
+              ('p',
+               '[Epic Cleantec](/projects/epic-cleantec/) builds systems that turn a building’s wastewater into recycled '
+               'water, recovered heat energy and soil amendments. The website speaks to developers, building owners and '
+               'campuses — people who care about the outcome, not the process engineering.'),
+              ('p',
+               'The usual answer is a technical diagram. Diagrams are accurate, but they ask the visitor to do the work: '
+               'read the labels, follow the arrows, put it together. On a homepage, most people won’t.'),
+              ('h2', 'The approach: one continuous flow'),
+              ('p',
+               'Instead, the hero shows the idea. A 3D stream of water flows in, loops through the building and comes back '
+               'clean, in the brand’s blue-to-green palette. One motion tells the whole product story, and the stats, '
+               'audiences and next steps below it back that story up.'),
+              ('ul',
+               ['**Story first.** We turned the reuse cycle into a single path the eye can follow.',
+                '**Motion second.** The stream was modelled and animated in 3D, looping seamlessly so it never feels like '
+                'a video ending.',
+                '**Clarity around it.** Clear numbers and next steps sit next to the motion, so the visitor who gets it '
+                'can act on it.']),
+              ('p', 'The result: a hero that explains the product before a single line is read.'),
+              ('h2', 'When motion helps, and when it doesn’t'),
+              ('p',
+               'Motion earns its place when it explains something static design can’t: a process, a transformation, a '
+               'before and after, data moving through a system. It hurts when it only decorates — parallax for its own '
+               'sake, elements flying in on every scroll, animations that delay the content.'),
+              ('ul',
+               ['**Ask what it explains.** If you can’t say it in one sentence, cut it.',
+                '**Keep it light.** Optimise 3D and video so the page stays fast on a phone.',
+                '**Respect reduced motion.** Visitors who turn animation off should still get the full message.']),
+              ('h2', 'Try this on your own product'),
+              ('p',
+               'Write down the one thing about your product that takes longest to explain on a sales call. That is your '
+               'candidate for motion. If you can show it in five seconds, you have the start of a better homepage.'),
+              ('p',
+               'What is the hardest thing about your product to explain? [Tell us](/contact/) — we like that kind of '
+               'problem.')]},
+    {'slug': 'signs-your-startup-has-outgrown-its-website',
+     'title': '5 signs your startup has outgrown its website',
+     'seo_title': '5 Signs Your Startup Has Outgrown Its Website | Norvel',
+     'description': 'Your product moved on, your website didn’t. Five signs it is time to rebuild your startup website, '
+                    'and what to fix first when you do.',
+     'date': '2026-12-16',
+     'read': '4 min read',
+     'category': 'Web Design',
+     'excerpt': 'If you explain your product better on calls than your homepage does, your website is costing you more '
+                'than a redesign would.',
+     'body': [('p',
+               '**TL;DR:** Startup websites age faster than startups notice. If two or more of the signs below sound '
+               'familiar, the problem isn’t design taste. Your website is holding back growth, and fixing it is a business '
+               'decision, not a cosmetic one.'),
+              ('h2', '1. You explain the product better on calls than your homepage does'),
+              ('p',
+               'If prospects only understand what you do after a demo, your site is filtering out everyone who never books '
+               'one. The homepage should do the first five minutes of your best sales call.'),
+              ('h2', '2. Your pitch deck looks more polished than your site'),
+              ('p',
+               'Investors and candidates see both. When the deck feels like a funded company and the website feels like a '
+               'weekend project, the gap raises questions you don’t want.'),
+              ('h2', '3. You hesitate before sending the link'),
+              ('p',
+               'If you add “ignore the website, we’re updating it” to emails, the site has stopped working as your first '
+               'impression. That hesitation is the clearest signal of all.'),
+              ('h2', '4. Every small change needs a developer'),
+              ('p',
+               'New landing page, updated pricing, a fresh case study — if each one waits in an engineering backlog, the '
+               'site will always lag behind the business. Marketing should own the marketing site.'),
+              ('h2', '5. Your messaging changed two pivots ago. The website didn’t.'),
+              ('p',
+               'Startups refine their positioning constantly. Websites built for the first version of the story keep '
+               'telling it long after the team has moved on.'),
+              ('h2', 'What to fix first'),
+              ('ol',
+               ['**Message before visuals.** Agree on who the site is for and what they must understand. A new look on old '
+                'messaging won’t help.',
+                '**The homepage hero.** It carries most of the weight. We wrote a [checklist for the first five '
+                'seconds](/insights/homepage-hero-first-five-seconds/).',
+                '**Editing.** Rebuild on a system your team can update without developers — for most startups that means '
+                '[Webflow](/insights/webflow-vs-custom-code-startup-website/).']),
+              ('p',
+               'If you checked two or more, it’s not a design problem. It’s a growth problem. [Tell us which one hits '
+               'closest](/contact/), and we’ll tell you honestly where we would start.')]},
+    {'slug': 'why-we-started-norvel',
+     'title': 'Why we started Norvel',
+     'seo_title': 'Why We Started Norvel: A Senior-Led, AI-Native Design Studio | Norvel',
+     'description': 'Great startups, serious funding, smart founders — and a website that looks like it was built the week '
+                    'before the pitch. Why we started Norvel, and what we do differently.',
+     'date': '2026-12-14',
+     'read': '4 min read',
+     'category': 'Studio',
+     'excerpt': 'We kept seeing the same problem: companies whose product had moved far ahead of their website. Norvel '
+                'exists to close that gap.',
+     'body': [('p',
+               '**TL;DR:** Norvel is an independent, senior-led design and technology studio. We design and build '
+               'websites, brands and digital products for startups, marketing teams and growing companies. We started it '
+               'because we kept seeing great companies held back by websites that didn’t match the quality of their '
+               'product.'),
+              ('h2', 'The problem we kept seeing'),
+              ('p',
+               'Before Norvel, we spent years designing for venture firms, startups and established brands, including work '
+               'for a16z, Lightspeed and HP. Again and again, the pattern was the same: great teams, serious funding, '
+               'smart founders — and a website that looked like it was built the week before the pitch.'),
+              ('p',
+               'That matters more than it seems. Your website is often the first thing an investor, a candidate or a '
+               'customer sees. If it doesn’t match the quality of what you have built, you lose some of them before the '
+               'first call.'),
+              ('h2', 'What we do differently'),
+              ('ul',
+               ['**Senior-led, end to end.** The person you brief is the person who designs and ships. No account '
+                'managers, no hand-offs between agencies.',
+                '**AI-native, not fully automated.** AI helps us explore more directions and build faster. A senior '
+                'designer still makes every decision that matters — we explain why in [senior-led vs fully automated AI '
+                'services](/insights/senior-led-ai-studio-vs-fully-automated-ai-services/).',
+                '**Brand-level design, not templates.** Every site is designed around your audience and your story.',
+                '**Motion and 3D where they explain something.** Not as decoration, but as the fastest way to show what '
+                'your product does.',
+                '**Built so your team can ship.** Webflow or code, structured so marketing can update the site without '
+                'waiting on developers.']),
+              ('h2', 'Who we work with'),
+              ('p',
+               'Founders who need a launch-ready site and identity that looks funded. Marketing teams who need a design '
+               'and web partner without a dev backlog. And growing companies that want a long-term creative partner for '
+               'rebrands, design systems and ongoing web work.'),
+              ('h2', 'A small studio on purpose'),
+              ('p',
+               'We are a small, senior team, and we intend to stay close to the work. That is how we keep quality high and '
+               'projects fast.'),
+              ('p', 'If your website no longer reflects where your company is going, [let’s talk](/contact/).')]},
     {
         "slug": "ai-agents-editing-webflow-site-guardrails",
         "title": "AI agents can now edit your Webflow site from Slack. Set the guardrails first.",
