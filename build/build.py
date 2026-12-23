@@ -104,7 +104,7 @@ def project_ld(p):
             "genre": p["category"], "image": [SITE["url"] + i for i in project_images(p) if i.startswith("/")]}
     if p["client"].startswith("Norvel"):   # own product, not client work
         node.update({"@type": ["CreativeWork", "WebApplication"], "about": p["name"], "applicationCategory": "TravelApplication", "operatingSystem": "Web browser",
-                     "softwareVersion": "1.0", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "bs"})
+                     "softwareVersion": "1.1", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "bs"})
     if p.get("url"):
         node["sameAs"] = p["url"]
     return node
