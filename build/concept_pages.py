@@ -108,7 +108,7 @@ def any_card(slug):
 
 # ------------------------------------------------------------------ pages
 def page_projects():
-    cats = ["All", "Web Design", "Webflow", "E-commerce", "Collaboration", "Out-of-home", "SaaS Products"]
+    cats = ["All", "Web Design", "Webflow", "E-commerce", "Collaboration", "Out-of-home", "SaaS Products", "Norvel Product"]
     chips = "".join(f'<button class="fchip{" on" if i == 0 else ""}" data-f="{"" if c == "All" else c.lower()}">{e(c)}</button>' for i, c in enumerate(cats))
     cards = "".join(project_card(p) for p in PROJECTS) + "".join(dev_card(p) for p in IN_DEVELOPMENT)
     right = f'<div class="mk2 statcard"><b>{len(PROJECTS)}</b><span>case studies across venture, AI, enterprise and consumer brands</span><div class="logos2">' + "".join(f'<i>{e(p["client"])}</i>' for p in PROJECTS[:6]) + "</div></div>"
@@ -127,7 +127,7 @@ def page_project(i, p):
     live = f'<a class="btn" href="{p["url"]}" target="_blank" rel="noopener">Visit live site {ARROW}</a>' if p.get("url") else ""
     if p.get("video_link"):
         live += f'<a class="btn" href="{p["video_link"]}" target="_blank" rel="noopener">Watch the campaign video ↗</a>'
-    facts = "".join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a, b in (("Client", p["client"]), ("Role", p["role"]), ("Tools", p["tools"]), ("Category", p["category"])))
+    facts = "".join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a, b in (("Client", p["client"]), ("Role", p["role"]), ("Tools", p["tools"]), ("Category", p["category"]), *p.get("extra_facts", ())))
     right = f'<div class="mk2 facts"><dl>{facts}</dl>{live}</div>'
     shots = imgs[1:]
     media = ""
@@ -138,6 +138,11 @@ def page_project(i, p):
     first = "".join(frame(s, f'{p["name"]} — screen {k + 2}', p.get("url", "")) for k, s in enumerate(shots[:1]))
     rest = "".join(frame(s, f'{p["name"]} — screen {k + 3}', p.get("url", "")) for k, s in enumerate(shots[1:]))
     stp = "".join(f'<div class="scard" data-rv><span class="sn">{k + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for k, (a, b) in enumerate(p["steps"]))
+    ben = "".join(f'<div class="scard" data-rv><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in p.get("benefits", ()))
+    benefits = f'''<section class="sec"><div class="wrap">
+  <div class="head2"><div><div class="eyebrow">Benefits</div><h2>{e(p["benefits_title"])}</h2></div></div>
+  <div class="sgrid">{ben}</div>
+</div></section>''' if ben else ""
     body = phero(p["category"], p["name"], p["card"], right, crumbs=[("Work", "/projects/"), (p["name"], "")], cls="phero--case", pal=p["slug"]) + f"""
 <section class="cover"><div class="wrap">{frame(imgs[0], p['name'] + ' — ' + p['summary'] + ' by Norvel', p.get('url', ''), lazy=False, cls='frame--hero')}</div></section>
 <section class="sec"><div class="wrap split">
@@ -150,6 +155,7 @@ def page_project(i, p):
   <div class="sgrid">{stp}</div>
 </div></section>
 {f'<section class="sec"><div class="wrap media">{rest}</div></section>' if rest else ''}
+{benefits}
 <section class="sec{' pt0' if rest else ''}"><div class="wrap">
   <div class="result" data-rv><div class="eyebrow lime">The result</div><p>{e(p['result'])}</p></div>
   <a class="nextp" href="/projects/{nxt['slug']}/" data-rv>

@@ -102,6 +102,9 @@ def project_ld(p):
             "url": url, "description": p["card"], "creator": {"@id": ORG_ID},
             "about": {"@type": "Organization", "name": p["client"]},
             "genre": p["category"], "image": [SITE["url"] + i for i in project_images(p) if i.startswith("/")]}
+    if p["client"].startswith("Norvel"):   # own product, not client work
+        node.update({"@type": ["CreativeWork", "WebApplication"], "about": p["name"], "applicationCategory": "TravelApplication", "operatingSystem": "Web browser",
+                     "softwareVersion": "1.0", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "bs"})
     if p.get("url"):
         node["sameAs"] = p["url"]
     return node
@@ -480,7 +483,7 @@ def page_projects():
 """
     body = body.replace(nav(), nav("projects"), 1)
     write("projects/index.html", head("Work — Website Design & Webflow Case Studies | Norvel",
-              "Case studies by Norvel: website design and Webflow builds for HP, Lightspeed, a16z, Gyde, Playground, Lagunitas, Hello Cake and the GTM10 Awards.",
+              "Case studies by Norvel: website design and Webflow builds for HP, Lightspeed, a16z, Gyde, Playground, Lagunitas, Hello Cake and the GTM10 Awards, plus our own 3D trail map.",
               "/projects/", crumbs=[("Work", "/projects/")],
               ld=[{"@type": "ItemList", "@id": SITE["url"] + "/projects/#list", "itemListElement": [
                   {"@type": "ListItem", "position": i + 1, "url": f"{SITE['url']}/projects/{q['slug']}/", "name": q["name"]} for i, q in enumerate(PROJECTS)]}]) + body + footer())
@@ -546,7 +549,7 @@ def page_project(i, p):
 """
     body = body.replace(nav(), nav("projects"), 1)
     write(f"projects/{p['slug']}/index.html", head(f"{p['name']} — {p['summary']} | Norvel Case Study",
-              f"{p['summary']} for {p['client']} by Norvel. {p['card']}",
+              p['card'] if p['client'].startswith('Norvel') else f"{p['summary']} for {p['client']} by Norvel. {p['card']}",
               f"/projects/{p['slug']}/", ld=[project_ld(p)], og_type="article",
               crumbs=[("Work", "/projects/"), (p["name"], f"/projects/{p['slug']}/")],
               og_image=SITE["url"] + imgs[0] if imgs[0].startswith("/assets/work/") and imgs[0].endswith(".jpg") else None) + body + footer())
